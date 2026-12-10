@@ -24,3 +24,18 @@ jobs:
               if [[ "$(cat /tmp/body)" == "$key" ]]; then echo KEY_MATCH; else echo KEY_MISMATCH; head -c 200 /tmp/body; echo; fi
             fi
           done
+      - name: Submit changed corporate URLs directly to IndexNow
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY' >/tmp/payload.json
+          import json
+          host='lazyplex.com'
+          key='749c5ddaa23346ef810b1c0872721349'
+          paths=['/','/about/','/software/','/products/','/products/estate-crm/','/lp-social-os/','/labs/','/contact/','/first-small-business-website-checklist/','/first-product-demo-video-checklist/','/real-estate-growth-insights/','/leadership/','/how-to-qualify-sales-leads-lead-scoring/','/lazy-plex/','/best-custom-web-design-company/','/the-quiet-between-floors-studio-preview/','/insights/','/businesses/','/crm-automation-lead-follow-up-service-businesses/']
+          print(json.dumps(dict(host=host,key=key,keyLocation=f'https://{host}/{key}.txt',urlList=[f'https://{host}{p}' for p in paths])))
+          PY
+          code=$(curl -sS --max-time 30 -o /tmp/indexnow-response -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data-binary @/tmp/payload.json https://api.indexnow.org/indexnow)
+          echo "INDEXNOW_HTTP=$code"
+          cat /tmp/indexnow-response
+          if [[ "$code" != 200 && "$code" != 202 ]]; then exit 1; fi
