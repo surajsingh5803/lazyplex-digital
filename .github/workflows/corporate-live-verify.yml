@@ -1,0 +1,26 @@
+name: Corporate live verification
+on:
+  push:
+    branches: [corporate-live-verify-2026-12-11]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Public HTTP checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://lazyplex.com
+          key=749c5ddaa23346ef810b1c0872721349
+          for path in / /lazy-plex/ /best-custom-web-design-company/ /sitemap_index.xml /wp-content/plugins/lazyplex-corporate-seo-2026/preview.png /wp-content/plugins/lazyplex-corporate-seo-2026/lead-qualification-scorecard.csv "/$key.txt"; do
+            echo "CHECK $path"
+            curl -sS --max-time 25 -D /tmp/headers -o /tmp/body "$base$path"
+            grep -Ei '^(HTTP/|content-type:|location:|cache-control:)' /tmp/headers || true
+            file /tmp/body
+            if [[ "$path" == "/$key.txt" ]]; then
+              printf 'Key body size: '; wc -c </tmp/body
+              if [[ "$(cat /tmp/body)" == "$key" ]]; then echo KEY_MATCH; else echo KEY_MISMATCH; head -c 200 /tmp/body; echo; fi
+            fi
+          done
