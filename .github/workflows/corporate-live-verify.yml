@@ -34,7 +34,7 @@ jobs:
               assert final.startswith('200 '),(target,final)
               print(u,result,final,flush=True)
           PY
-      - name: Submit newly redirected URLs to IndexNow
+      - name: Submit the two newly updated product pages to IndexNow
         shell: bash
         run: |
           set -euo pipefail
@@ -43,7 +43,7 @@ jobs:
           from pathlib import Path
           host='lazyplex.com'
           key='749c5ddaa23346ef810b1c0872721349'
-          paths=re.findall(r"'(/[^']+)'=>'https://",Path('wordpress/lazyplex-legacy-url-recovery.php').read_text())
+          paths=['/products/estate-crm','/lp-social-os']
           print(json.dumps(dict(host=host,key=key,keyLocation=f'https://{host}/{key}.txt',urlList=[f'https://{host}{p}/' for p in paths])))
           PY
           code=$(curl -sS --max-time 30 -o /tmp/indexnow-response -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data-binary @/tmp/payload.json https://api.indexnow.org/indexnow)
