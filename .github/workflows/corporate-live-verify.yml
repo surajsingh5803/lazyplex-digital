@@ -1,4 +1,4 @@
-name: Corporate live verification
+name: Corporate legacy recovery verification
 on:
   push:
     branches: [corporate-live-verify-2026-12-11]
@@ -8,32 +8,43 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Public HTTP checks
+      - uses: actions/checkout@v4
+      - name: Validate plugin archive and PHP
+        run: |
+          set -euo pipefail
+          unzip -t wordpress/lazyplex-legacy-url-recovery.zip
+          php -l wordpress/lazyplex-legacy-url-recovery.php
+          unzip -p wordpress/lazyplex-legacy-url-recovery.zip lazyplex-legacy-url-recovery/lazyplex-legacy-url-recovery.php | cmp - wordpress/lazyplex-legacy-url-recovery.php
+      - name: Verify exact redirects and destinations
         shell: bash
         run: |
           set -euo pipefail
-          base=https://lazyplex.com
-          key=749c5ddaa23346ef810b1c0872721349
-          for path in / /lazy-plex/ /best-custom-web-design-company/ /sitemap_index.xml /wp-content/plugins/lazyplex-corporate-seo-2026/preview.png /wp-content/plugins/lazyplex-corporate-seo-2026/lead-qualification-scorecard.csv "/$key.txt"; do
-            echo "CHECK $path"
-            curl -sS --max-time 25 -D /tmp/headers -o /tmp/body "$base$path"
-            grep -Ei '^(HTTP/|content-type:|location:|cache-control:)' /tmp/headers || true
-            file /tmp/body
-            if [[ "$path" == "/$key.txt" ]]; then
-              printf 'Key body size: '; wc -c </tmp/body
-              if [[ "$(cat /tmp/body)" == "$key" ]]; then echo KEY_MATCH; else echo KEY_MISMATCH; head -c 200 /tmp/body; echo; fi
-            fi
-          done
-      - name: Submit changed corporate URLs directly to IndexNow
+          python - <<'PY'
+          import subprocess
+          import re
+          from pathlib import Path
+          src=Path('wordpress/lazyplex-legacy-url-recovery.php').read_text()
+          mapping=dict(re.findall(r"'(/[^']+)'=>'(https://[^']+)'",src))
+          assert len(mapping)==10
+          for path,target in mapping.items():
+              u='https://lazyplex.com'+path+'/'
+              result=subprocess.check_output(['curl','-sS','--max-time','25','-o','/dev/null','-w','%{http_code} %{redirect_url}',u],text=True).strip()
+              assert result=='301 '+target,(u,result,target)
+              final=subprocess.check_output(['curl','-sSL','--max-time','25','-o','/dev/null','-w','%{http_code} %{url_effective}',target],text=True).strip()
+              assert final.startswith('200 '),(target,final)
+              print(u,result,final,flush=True)
+          PY
+      - name: Submit newly redirected URLs to IndexNow
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY' >/tmp/payload.json
-          import json
+          import json,re
+          from pathlib import Path
           host='lazyplex.com'
           key='749c5ddaa23346ef810b1c0872721349'
-          paths=['/','/about/','/software/','/products/','/products/estate-crm/','/lp-social-os/','/labs/','/contact/','/first-small-business-website-checklist/','/first-product-demo-video-checklist/','/real-estate-growth-insights/','/leadership/','/how-to-qualify-sales-leads-lead-scoring/','/lazy-plex/','/best-custom-web-design-company/','/the-quiet-between-floors-studio-preview/','/insights/','/businesses/','/crm-automation-lead-follow-up-service-businesses/']
-          print(json.dumps(dict(host=host,key=key,keyLocation=f'https://{host}/{key}.txt',urlList=[f'https://{host}{p}' for p in paths])))
+          paths=re.findall(r"'(/[^']+)'=>'https://",Path('wordpress/lazyplex-legacy-url-recovery.php').read_text())
+          print(json.dumps(dict(host=host,key=key,keyLocation=f'https://{host}/{key}.txt',urlList=[f'https://{host}{p}/' for p in paths])))
           PY
           code=$(curl -sS --max-time 30 -o /tmp/indexnow-response -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data-binary @/tmp/payload.json https://api.indexnow.org/indexnow)
           echo "INDEXNOW_HTTP=$code"
