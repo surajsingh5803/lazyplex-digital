@@ -1,0 +1,29 @@
+name: Generate December SEO audit fixes
+on:
+  push:
+    branches: [seo-audit-2026-12-11]
+    paths: ['.github/workflows/generate-december-seo.yml']
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply and validate all static HTML
+        run: |
+          node scripts/apply-december-seo.mjs
+          node scripts/seo-quality-check.mjs
+          node scripts/december-seo-check.mjs
+      - name: Commit validated HTML to the feature branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html'
+          git diff --cached --quiet && exit 0
+          git commit -m "Apply validated December SEO fixes to all sitemap pages"
+          git push origin HEAD:refs/heads/seo-audit-2026-12-11

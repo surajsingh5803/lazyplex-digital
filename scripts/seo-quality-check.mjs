@@ -186,3 +186,6 @@ for (const warning of warnings) console.warn("WARN " + warning);
 for (const error of errors) console.error("ERROR " + error);
 console.log("SEO QA checked " + unique.size + " sitemap URLs, " + checkedInternalLinks + " internal links (" + checkedAnchors + " anchors), and " + checkedAssets + " local assets; " + errors.length + " errors, " + warnings.length + " warnings.");
 if (errors.length) process.exitCode = 1;
+
+// Keep December social and guide metadata covered by the existing CI gate.
+await import('./december-seo-check.mjs');
