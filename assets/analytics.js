@@ -67,7 +67,11 @@
     return safe.toString();
   };
   const beginAnalytics = () => {
-    if (started) return;
+    if (started) {
+      consent = true;
+      window.gtag("consent", "update", {analytics_storage:"granted"});
+      return;
+    }
     consent = true;
     started = true;
     window.gtag = gtag;
