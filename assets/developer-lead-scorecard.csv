@@ -1,0 +1,11 @@
+Criterion,Maximum points,Score,Evidence or note
+Project location fit,20,,
+Configuration fit,15,,
+Budget fit,25,,
+Purchase timeline,20,,
+Agreed next step,20,,
+Total,100,,
+Contactability gate,Required,,Confirm valid contact and permission before routing
+Illustrative routing,70-100,,Sales review if contactability gate passed
+Illustrative routing,40-69,,Nurture with permission
+Illustrative routing,0-39,,Review fit and record reason
