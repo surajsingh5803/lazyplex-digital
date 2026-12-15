@@ -53,6 +53,17 @@
 - [Free Lead Quality & Marketing ROI Calculator](https://digital.lazyplex.com/tools/lead-quality-roi-calculator/): Browser-based calculation of cost per qualified lead, conversion rates and acquisition costs; no account required.
 - [Digital marketing services for Patna and Bihar](https://digital.lazyplex.com/locations/patna/): Regional search-intent guide; does not represent a walk-in office.
 
+## Property developer resources
+
+- [SEO for property developers](https://digital.lazyplex.com/industries/real-estate/seo/): Project and locality search architecture, including multifamily residential SEO.
+- [Real estate lead generation](https://digital.lazyplex.com/industries/real-estate/lead-generation/): Buyer qualification, campaign handoff and site-visit measurement.
+- [Google Ads for property developers](https://digital.lazyplex.com/industries/real-estate/google-ads/): Project-specific campaign planning and conversion measurement.
+- [Real estate lead funnel calculator](https://digital.lazyplex.com/tools/real-estate-lead-funnel-calculator/): Public formulas and a worked illustrative example for cost per lead, qualified buyer, attended visit and booking.
+- [Marketing budget and break-even planner](https://digital.lazyplex.com/tools/break-even-marketing-budget-planner/): Estimate lead requirements and contribution using explicit assumptions.
+- [Developer lead qualification worksheet (CSV)](https://digital.lazyplex.com/assets/developer-lead-scorecard.csv): Editable example scoring criteria; not a validated predictive model.
+- [LP Estate CRM](https://lazyplex.com/products/estate-crm/): Official product scope, published introductory pricing and demo evaluation criteria.
+- [Real estate CRM setup checklist](https://lazyplex.com/real-estate-crm-setup-checklist/): Implementation planning, lead ownership, inventory and acceptance testing.
+
 ## Editorial and accuracy
 
 - [Editorial standards](https://digital.lazyplex.com/editorial/): Content sourcing, hypothetical examples, author disclosure, AI assistance and corrections.
