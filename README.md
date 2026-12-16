@@ -3,6 +3,17 @@
 Site: `https://digital.lazyplex.com`  
 Repository: `https://github.com/surajsingh5803/lazyplex-digital`
 
+## Public resources for property marketing teams
+
+The following live-site resources are intended for buyers, marketers and operators, not just repository contributors:
+
+- [Real estate lead funnel calculator](https://digital.lazyplex.com/tools/real-estate-lead-funnel-calculator/) — explore assumptions from enquiries through site visits and bookings.
+- [Break-even marketing budget planner](https://digital.lazyplex.com/tools/break-even-marketing-budget-planner/) — estimate the leads and spend implied by a target under stated assumptions.
+- [Real estate SEO services](https://digital.lazyplex.com/industries/real-estate/seo/) — understand the developer and multifamily search offering.
+- [Company and LP Estate CRM information](https://lazyplex.com/products/estate-crm/) — learn about the related software initiative; verify availability before relying on it.
+
+Calculators are scenario-planning aids rather than evidence of delivered results. No traffic, conversion or revenue outcome is guaranteed.
+
 ## What is included
 
 - The existing Lazy Plex brand and website design, including the official LP logo, contact number, WhatsApp enquiry flow, 12 original service pages and existing general pages.
