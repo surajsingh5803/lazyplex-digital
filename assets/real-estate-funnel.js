@@ -6,9 +6,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const ids = ['spend','leads','qualified','scheduled','attended','bookings'];
   const read = () => Object.fromEntries(ids.map(k => [k, Number(form.elements.namedItem(k)?.value ?? 0)]));
   const fields = () => ids.map(k => form.elements.namedItem(k));
-  const currency = new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',maximumFractionDigits:0});
+  // Only the display unit changes. We never convert entered spend using exchange rates.
+  const currencyLocales = {INR:'en-IN',USD:'en-US',GBP:'en-GB',AED:'en-AE',MYR:'ms-MY',BRL:'pt-BR'};
   const pct = n => Number.isFinite(n) ? new Intl.NumberFormat('en-IN',{style:'percent',maximumFractionDigits:1}).format(n) : '—';
-  const number = n => Number.isFinite(n) ? currency.format(n) : '—';
+  const number = n => {
+    if (!Number.isFinite(n)) return '—';
+    const value = String(form.elements.namedItem('currency')?.value || 'INR');
+    const currency = Object.prototype.hasOwnProperty.call(currencyLocales,value) ? value : 'INR';
+    return new Intl.NumberFormat(currencyLocales[currency],{style:'currency',currency,maximumFractionDigits:0}).format(n);
+  };
   const ratio = (a,b) => b > 0 ? a/b : NaN;
   const results = {
     cpl: document.querySelector('#funnel-cpl'),
@@ -36,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     val(results.attendanceRate,pct(ratio(v.attended,v.scheduled)));
   }
   form.addEventListener('input',update);
+  form.addEventListener('change',update);
   form.addEventListener('submit',ev=>ev.preventDefault());
   resetButton.addEventListener('click',()=>{form.reset();update();});
   // All inputs and calculations stay in the visitor's browser.
