@@ -167,7 +167,7 @@ if (form) {
       status.className='form-status success';
       status.textContent='Your enquiry was accepted for email delivery to Lazy Plex. Reference: '+requestId+'.';
       window.dataLayer=window.dataLayer||[];
-      window.dataLayer.push({event:'lazyplex_secure_enquiry_received',page_path:'/contact/',service:serviceInput.value,industry:payload.industry});
+      window.dataLayer.push({event:'lazyplex_email_enquiry_accepted',page_path:'/contact/',service:serviceInput.value,industry:payload.industry});
       // WhatsApp is optional; email was accepted first. No contact details in the new URL.
       if (wantsWhatsApp) {
         window.dataLayer.push({event:'lazyplex_whatsapp_handoff',service:serviceInput.value,industry:payload.industry,topic:Object.prototype.hasOwnProperty.call(focusNames,focus)?focus:'',source:safeSource,utm_source:campaignContext.utm_source,utm_medium:campaignContext.utm_medium});
@@ -188,7 +188,7 @@ if (form) {
 // a minimal DOM and intentionally skip this browser-only enhancement.
 if (!lpPreview && typeof document.createElement === "function" && document.head && document.head.appendChild) {
   const analyticsScript = document.createElement("script");
-  analyticsScript.src = "/assets/analytics.js";
+  analyticsScript.src = "/assets/analytics.js?v=20261224-email";
   analyticsScript.defer = true;
   document.head.appendChild(analyticsScript);
 }
