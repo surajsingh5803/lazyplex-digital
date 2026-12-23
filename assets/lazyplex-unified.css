@@ -1,5 +1,4 @@
 /* Lazy Plex × Lazy Plex Digital shared identity. Visual-only; preserve native form, CRM and WooCommerce logic. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--lpx-navy:#09132e;--lpx-navy2:#0e1d40;--lpx-cream:#f5f5ee;--lpx-white:#fffefa;--lpx-ink:#142139;--lpx-muted:#637084;--lpx-mint:#b9f664;--lpx-lilac:#c3b6ff;--lpx-cyan:#82e7fa;--lpx-line:#dce1e6}
 html{scroll-behavior:smooth}body{font-family:'DM Sans',Arial,sans-serif;color:var(--lpx-ink);background:var(--lpx-white)}
 body :is(h1,h2,h3,h4,h5,h6){font-family:Manrope,'DM Sans',sans-serif;letter-spacing:-.045em}
