@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lazy Plex Digital Enquiry Mail
  * Description: Receives explicit Digital contact submissions and emails the fixed business inbox.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: Lazy Plex
  * License: GPL-2.0-or-later
  */
@@ -33,6 +33,8 @@ add_filter('rest_pre_serve_request', function($served,$result,$request) {
     header_remove('Access-Control-Allow-Headers');
     if (lp_dem_origin_allowed()) {
         header('Access-Control-Allow-Origin: ' . lp_dem_origin());
+        // Permit same-site security cookies only on exact approved origins.
+        header('Access-Control-Allow-Credentials: true');
         header('Access-Control-Allow-Methods: POST, OPTIONS');
         header('Access-Control-Allow-Headers: Content-Type');
     }
@@ -103,7 +105,7 @@ add_filter('pre_do_shortcode_tag',function($return,$tag,$atts,$match) {
     if ($tag!=='contact-form' || is_admin() || !is_page(array(407,411,157,539,557))) return $return;
     $page=(int)get_queried_object_id();
     $audit=$page===557; $proposal=$page===539;
-    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.1.1',true);
+    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.1.2',true);
     $id=wp_unique_id('lp-dem-');
     ob_start();
     ?>
