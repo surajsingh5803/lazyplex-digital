@@ -11,8 +11,8 @@ for(const width of [390,1440]){
   const url=route.request().url();
   if(url.startsWith(base))return route.continue();
   if(url==='https://lazyplex.com/wp-json/lazyplex/v1/enquiry'){
-   if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-methods':'POST,OPTIONS','access-control-allow-headers':'content-type'}});
-   posts++;lastPayload=route.request().postDataJSON();return route.fulfill({status:mode==='success'?200:422,json:mode==='success'?{accepted:true,reference:lastPayload.request_id}:{code:'validation'},headers:{'access-control-allow-origin':'*'}});
+   if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':base,'access-control-allow-credentials':'true','access-control-allow-methods':'POST,OPTIONS','access-control-allow-headers':'content-type'}});
+   posts++;lastPayload=route.request().postDataJSON();return route.fulfill({status:mode==='success'?200:422,json:mode==='success'?{accepted:true,reference:lastPayload.request_id}:{code:'validation'},headers:{'access-control-allow-origin':base,'access-control-allow-credentials':'true'}});
   }
   if(url.startsWith('https://wa.me/')) return route.fulfill({contentType:'text/plain',body:'Simulated WhatsApp handoff'});
   return route.abort();
