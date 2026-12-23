@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lazy Plex Unified Brand
  * Description: Brings lazyplex.com into the same visual family as digital.lazyplex.com while preserving WordPress and Elementor content, WooCommerce, forms and URL structure.
- * Version: 2.0.6
+ * Version: 2.0.7
  * Author: Lazy Plex
  * License: GPL-2.0-or-later
  */
@@ -17,14 +17,33 @@ function lp_brand_use_shared_shell() {
 
 add_action('wp_enqueue_scripts', function () {
     if (is_admin()) return;
+    // Request the same licensed font families directly rather than waiting for
+    // the shared stylesheet's nested @import to be downloaded and parsed.
+    wp_enqueue_style(
+        'lazyplex-brand-fonts',
+        'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap',
+        array(),
+        null,
+        'all'
+    );
     wp_enqueue_style(
         'lazyplex-unified-brand',
         plugins_url('assets/lazyplex-unified.css', __FILE__),
-        array(),
-        '2.0.6',
+        array('lazyplex-brand-fonts'),
+        '2.0.7',
         'all'
     );
 }, 60);
+
+// Only the verified native corporate homepage uses system typography in its
+// authored content. Do not remove these Elementor fonts elsewhere or for a
+// future Elementor-managed homepage. Never deregister the handles globally.
+add_action('wp_enqueue_scripts', function () {
+    if (is_admin() || is_customize_preview() || !is_front_page() || 407 !== get_queried_object_id()) return;
+    if ('builder' === get_post_meta(407, '_elementor_edit_mode', true)) return;
+    wp_dequeue_style('elementor-gf-spacegrotesk');
+    wp_dequeue_style('elementor-gf-inter');
+}, PHP_INT_MAX);
 
 /** Assigned WordPress menus are the single source of truth. */
 function lp_brand_render_menu($location, $id, $class) {
@@ -45,7 +64,7 @@ add_action('wp_body_open', function () {
     <header class="lpbrand-header" role="banner">
       <div class="lpbrand-container lpbrand-nav">
         <a class="lpbrand-wordmark" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Lazy Plex — Business · Technology · Innovation — home">
-          <span class="lpbrand-mark"><img width="42" height="42" alt="Lazy Plex" loading="eager" decoding="async" src="https://digital.lazyplex.com/assets/lazyplex-logo.webp"></span>
+          <span class="lpbrand-mark"><img width="42" height="42" alt="Lazy Plex" loading="eager" decoding="async" src="https://lazyplex.com/wp-content/uploads/2026/12/lazyplex-brand-logo-781eb44a.webp"></span>
           <span class="lpbrand-name">LAZY PLEX <small>BUSINESS · TECHNOLOGY · INNOVATION</small></span>
         </a>
         <nav class="lpbrand-desktop" aria-label="Main navigation">
