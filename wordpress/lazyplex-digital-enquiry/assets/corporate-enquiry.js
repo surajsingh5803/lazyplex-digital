@@ -10,12 +10,12 @@ document.querySelectorAll('form[data-lp-email-enquiry]').forEach(form=>{
    busy=true;buttons.forEach(b=>b.disabled=true);status.textContent='Sending enquiry…';
    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
    try{
-    const result=await fetch('/wp-json/lazyplex/v1/enquiry',{method:'POST',credentials:'omit',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,consent:value('consent')==='yes',source:form.dataset.source,elapsed_ms:Date.now()-start,request_id:id})});
+    const result=await fetch('/wp-json/lazyplex/v1/enquiry',{method:'POST',credentials:'same-origin',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,consent:value('consent')==='yes',source:form.dataset.source,elapsed_ms:Date.now()-start,request_id:id})});
     const body=await result.json();
     if(!result.ok||body.accepted!==true||body.reference!==id){
       if(result.status===422){status.textContent='Please check your required fields and try again.';}
       else if(result.status===429){status.textContent='Please try later or contact us directly by email.';}
-      else{uncertain=true;status.textContent='Email acceptance could not be confirmed. Contact us directly and mention reference '+id+'.';}
+      else{uncertain=true;status.textContent='Email acceptance could not be confirmed (HTTP '+result.status+'). Contact us directly and mention reference '+id+'.';}
       return;
     }
     done=true;status.textContent='Enquiry accepted for email delivery. Reference: '+id+'.';
