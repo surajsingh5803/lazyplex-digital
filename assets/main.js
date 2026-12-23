@@ -115,40 +115,72 @@ if (form) {
     const industryLabels = {'healthcare':'Healthcare','ecommerce':'E-commerce','real-estate':'Real Estate','education':'Education','beauty-wellness':'Beauty & Wellness','hospitality':'Hospitality & Travel','professional-services':'Professional Services','manufacturing-b2b':'Manufacturing & B2B','startups-smes':'Startup / SME'};
     if (industryLabels[industry]) industryInput.value=industryLabels[industry];
   }
-  form.addEventListener('submit', (event) => {
+  const sendButton = form.querySelector('#email-submit');
+  const buttons = [sendButton,waButton].filter(Boolean);
+  let pending = false;
+  let accepted = false;
+  let uncertain = false;
+  let requestId = '';
+  const loadedAt = Date.now();
+  const endpoint = 'https://lazyplex.com/wp-json/lazyplex/v1/enquiry';
+  if (sendButton) sendButton.disabled = false;
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const status = document.querySelector('#form-status');
-    if (lpPreview) { status.textContent = 'Preview only: no enquiry was sent. Use digital.lazyplex.com for live contact.'; return; }
-    if (!form.reportValidity()) return;
+    if (lpPreview) { status.textContent = 'Preview only: no enquiry was sent.'; return; }
+    if (pending || accepted || uncertain || !form.reportValidity()) return;
     const d = new FormData(form);
+    const wantsWhatsApp = event.submitter === waButton;
+    const get = name => String(d.get(name) || '').trim();
     const selectedService = serviceInput.options[serviceInput.selectedIndex]?.text || '';
-    const lines = [
-      'Hi Lazy Plex, I would like a quote / consultation.',
-      '',
-      'Name: ' + (d.get('name') || ''),
-      'Phone: ' + (d.get('phone') || ''),
-      'Email: ' + (d.get('email') || 'Not provided'),
-      'Company: ' + (d.get('company') || 'Not provided'),
-      'Industry: ' + (d.get('industry') || ''),
-      'Service: ' + selectedService,
-      'Approx. budget: ' + (d.get('budget') || 'Not provided'),
-      'Project goals: ' + (d.get('message') || ''),
-      '',
-      'Sent from digital.lazyplex.com'
-    ];
-    if (Object.prototype.hasOwnProperty.call(focusNames, focus)) lines.splice(2, 0, 'Topic: ' + focusNames[focus]);
-    if (safeSource) lines.splice(3, 0, 'Page source: ' + safeSource);
-    if (campaignContext.utm_source) lines.splice(4, 0, "Campaign source: " + campaignContext.utm_source);
-    if (campaignContext.utm_medium) lines.splice(5, 0, "Campaign medium: " + campaignContext.utm_medium);
-    if (campaignContext.utm_campaign) lines.splice(6, 0, "Campaign label: " + campaignContext.utm_campaign);
-    // A handoff is not a delivered WhatsApp message or a qualified lead.
-    // Do not put the contact's name, email, phone or message into this event.
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event:'lazyplex_whatsapp_handoff',service:serviceInput.value,industry:d.get('industry') || '',topic:Object.prototype.hasOwnProperty.call(focusNames, focus)?focus:'',source:safeSource,utm_source:campaignContext.utm_source,utm_medium:campaignContext.utm_medium});
-    const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-    status.textContent = 'Opening WhatsApp. Review the prepared message and tap Send there to deliver your enquiry.';
-    status.className = 'form-status success';
-    window.location.assign(url);
+    const payload = {
+      name:get('name'),phone:get('phone'),email:get('email'),company:get('company'),
+      industry:get('industry'),service:selectedService,budget:get('budget'),message:get('message'),
+      website:get('website'),consent:get('consent') === 'yes',elapsed_ms:Date.now()-loadedAt,
+      topic:Object.prototype.hasOwnProperty.call(focusNames,focus)?focusNames[focus]:'',
+      source:safeSource,...campaignContext
+    };
+    if (!requestId) requestId = Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+    pending = true;
+    buttons.forEach(button=>button.disabled=true);
+    status.className='form-status';
+    status.textContent='Sending your enquiry to Lazy Plex…';
+    let response;
+    const controller = new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),20000);
+    try {
+      response=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',signal:controller.signal,
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,request_id:requestId})});
+      const result=await response.json();
+      if (!response.ok || result?.accepted!==true || result?.reference!==requestId) {
+        if (response.status===422) {
+          status.textContent='Please check the required fields and try again.';
+        } else if (response.status===429) {
+          status.textContent='Too many enquiries. Please try later or use the direct contact details below.';
+        } else {
+          uncertain=true;
+          status.textContent='Email delivery could not be confirmed. Please use the direct contact details below and mention reference '+requestId+'.';
+        }
+        return;
+      }
+      accepted=true;
+      status.className='form-status success';
+      status.textContent='Your enquiry was accepted for email delivery to Lazy Plex. Reference: '+requestId+'.';
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'lazyplex_email_enquiry_accepted',page_path:'/contact/',service:serviceInput.value,industry:payload.industry});
+      // WhatsApp is optional; email was accepted first. No contact details in the new URL.
+      if (wantsWhatsApp) {
+        window.dataLayer.push({event:'lazyplex_whatsapp_handoff',service:serviceInput.value,industry:payload.industry,topic:Object.prototype.hasOwnProperty.call(focusNames,focus)?focus:'',source:safeSource,utm_source:campaignContext.utm_source,utm_medium:campaignContext.utm_medium});
+        window.location.assign('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Hi Lazy Plex, I submitted a project enquiry on your website. Reference: '+requestId));
+      }
+    } catch {
+      uncertain=true;
+      status.textContent='Email delivery could not be confirmed. Please contact us directly and mention reference '+requestId+'.';
+    } finally {
+      clearTimeout(timeout);
+      pending=false;
+      if(!accepted&&!uncertain) buttons.forEach(button=>button.disabled=false);
+    }
   });
 }
 
@@ -156,7 +188,7 @@ if (form) {
 // a minimal DOM and intentionally skip this browser-only enhancement.
 if (!lpPreview && typeof document.createElement === "function" && document.head && document.head.appendChild) {
   const analyticsScript = document.createElement("script");
-  analyticsScript.src = "/assets/analytics.js";
+  analyticsScript.src = "/assets/analytics.js?v=20261224-email";
   analyticsScript.defer = true;
   document.head.appendChild(analyticsScript);
 }

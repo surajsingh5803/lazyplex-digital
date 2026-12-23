@@ -32,7 +32,7 @@ Calculators are scenario-planning aids rather than evidence of delivered results
 2. Every pillar and article is a **first draft** structured to help buyers choose services, not a claim of sector-specific performance. Editorial review, subject-matter verification and relevant experience should be added before aggressive promotion.
 3. Healthcare, regulated professional-services and any medical aesthetics content must be reviewed for factual claims, permissions and applicable local law.
 4. No case-study performance figures, testimonial endorsements, partner credentials or search rankings have been invented.
-5. The current contact form opens a WhatsApp message and requires the visitor to press **Send**. Static GitHub Pages does not receive or store form submissions.
+5. The contact form submits to a separately installed first-party WordPress email endpoint on lazyplex.com. It shows acceptance only on a verified receipt response, before any optional WhatsApp handoff. Deploy the WordPress endpoint before publishing this branch.
 6. Publishing the new code does **not** resolve a separate custom-domain DNS verification or SSL certificate problem; verify HTTPS in GitHub Pages before sending public traffic.
 
 ## How changes are published
@@ -96,9 +96,13 @@ contact form, and CRM choices operational. The footer lets visitors change
 their choice. Optional consent is stored in localStorage for up to 180 days.
 `page_location` includes only the path and allowlisted UTM labels, never
 unrestricted query strings or contact data. Only allowlisted event names and non-personal event parameters are forwarded.
-A **server-confirmed CRM receipt** emits the GA4 recommended `generate_lead`
+A **server-confirmed email handoff acceptance** emits the GA4 recommended `generate_lead`
 event; WhatsApp handoffs remain engagement only. The `generate_lead` event
 must still be marked as a key event in the GA4 Admin interface to report
 conversions and optionally import them into Google Ads.
 For clean reporting, create a dedicated Digital web data stream/property in
 GA4 and update the measurement ID here when it becomes available.
+
+
+## Direct email intake release
+Install `wordpress/lazyplex-digital-enquiry/` as a ZIP on WordPress staging first; validate route with consent, invalid origin and malformed payload tests. Send one clearly labelled synthetic lead to the fixed owner inbox and confirm actual receipt, then enable the identical plugin on production before merging the HTML/JS. Direct email is accepted by `wp_mail`, not proof of recipient inbox delivery, and no submitted personal details are persisted by the plugin. Roll back by reverting static changes first and then deactivating the standalone plugin. Run `node scripts/test-direct-email.cjs`. Keep new endpoint free of credentials and never disable origin, validation or rate checks. Existing CRM infrastructure remains independent.

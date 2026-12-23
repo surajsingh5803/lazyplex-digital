@@ -13,7 +13,7 @@
     "lazyplex_whatsapp_click",
     "lazyplex_phone_click",
     "lazyplex_whatsapp_handoff",
-    "lazyplex_secure_enquiry_received"
+    "lazyplex_secure_enquiry_received","lazyplex_email_enquiry_accepted"
   ]);
   let consent = false;
   let started = false;
@@ -49,8 +49,8 @@
         eventParams.source = item.source;
       // GA4's recommended event means a lead reached our CRM.
       // WhatsApp handoffs intentionally remain engagement events, not leads.
-      const gaEvent = item.event === "lazyplex_secure_enquiry_received" ? "generate_lead" : item.event;
-      if (gaEvent === "generate_lead") eventParams.method = "secure_crm_form";
+      const gaEvent = ["lazyplex_secure_enquiry_received","lazyplex_email_enquiry_accepted"].includes(item.event) ? "generate_lead" : item.event;
+      if (gaEvent === "generate_lead") eventParams.method = item.event === "lazyplex_email_enquiry_accepted" ? "email_form" : "secure_crm_form";
       window.gtag("event", gaEvent, eventParams);
     }
     return result;

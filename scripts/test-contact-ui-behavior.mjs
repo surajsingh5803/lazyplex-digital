@@ -81,3 +81,6 @@ onClick();
 await flush();
 assert.equal(posts,2,"Successful submission cannot duplicate a lead by repeated clicking");
 console.log("Browser flow passed: early validation, one-click challenge, useful HTTP 422, safe retry and duplicate prevention.");
+
+// The legacy intake script is retained for regression coverage; the public contact form now uses email-first.
+await import('./test-direct-email.cjs');
