@@ -149,7 +149,7 @@ if (form) {
     const controller = new AbortController();
     const timeout=setTimeout(()=>controller.abort(),20000);
     try {
-      response=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',signal:controller.signal,
+      response=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'include',signal:controller.signal,
         headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,request_id:requestId})});
       const result=await response.json();
       if (!response.ok || result?.accepted!==true || result?.reference!==requestId) {
@@ -159,7 +159,7 @@ if (form) {
           status.textContent='Too many enquiries. Please try later or use the direct contact details below.';
         } else {
           uncertain=true;
-          status.textContent='Email delivery could not be confirmed. Please use the direct contact details below and mention reference '+requestId+'.';
+          status.textContent='Email delivery could not be confirmed (HTTP '+response.status+'). Please use the direct contact details below and mention reference '+requestId+'.';
         }
         return;
       }
