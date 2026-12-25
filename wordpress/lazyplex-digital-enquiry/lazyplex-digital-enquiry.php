@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lazy Plex Digital Enquiry Mail
  * Description: Receives explicit Digital contact submissions and emails the fixed business inbox.
- * Version: 1.1.2
+ * Version: 1.2.0
  * Author: Lazy Plex
  * License: GPL-2.0-or-later
  */
@@ -64,12 +64,51 @@ function lp_dem_cleanup() {
 add_action('lp_dem_cleanup_event','lp_dem_cleanup');
 register_activation_hook(__FILE__, function(){ if(!wp_next_scheduled('lp_dem_cleanup_event')) wp_schedule_event(time()+3600,'hourly','lp_dem_cleanup_event'); });
 register_deactivation_hook(__FILE__,function(){wp_clear_scheduled_hook('lp_dem_cleanup_event');});
+// Forward accepted enquiries to SalesOS with server-side HMAC signing.
+// Configure in wp-config.php only: LP_SALESOS_WEBHOOK_URL and
+// LP_SALESOS_WEBHOOK_SECRET (same value as SalesOS
+// DIGITAL_ENQUIRY_WEBHOOK_SECRET in Render). Never put the secret in git,
+// browser code, or plugin options. Missing config = email-only, fail safe.
+function lp_dem_forward_salesos($fields,$id) {
+    if (!defined('LP_SALESOS_WEBHOOK_URL') || !defined('LP_SALESOS_WEBHOOK_SECRET')) return false;
+    $url=(string) LP_SALESOS_WEBHOOK_URL; $secret=(string) LP_SALESOS_WEBHOOK_SECRET;
+    if (strpos($url,'https://')!==0 || strlen($secret)<16) return false;
+    $industry=strtolower($fields['industry']);
+    $segment='other';
+    if (strpos($industry,'real estate')!==false) $segment='builder';
+    elseif (strpos($industry,'health')!==false) $segment='clinic';
+    elseif (strpos($industry,'software')!==false || strpos(strtolower($fields['service']),'software')!==false || strpos(strtolower($fields['service']),'crm')!==false) $segment='software';
+    $payload=array(
+        'name'=>$fields['name'],'email'=>$fields['email'],'phone'=>$fields['phone'],
+        'company'=>$fields['company'],'website'=>$fields['business_website'],
+        'icp_segment'=>$segment,'service_interest'=>$fields['service'],
+        'message'=>$fields['message'],'consent_to_contact'=>true,
+        'consent_text_version'=>$fields['consent_text_version']!==''?$fields['consent_text_version']:'digital-contact-v1',
+        'source'=>$fields['source']!==''?$fields['source']:'digital-contact',
+        'external_id'=>$id,'utm_source'=>$fields['utm_source'],'utm_medium'=>$fields['utm_medium'],
+        'utm_campaign'=>$fields['utm_campaign'],'utm_term'=>$fields['utm_term'],
+        'utm_content'=>$fields['utm_content'],'landing_page'=>$fields['landing_page'],
+        'referrer'=>$fields['referrer'],
+    );
+    $body=wp_json_encode($payload);
+    if ($body===false) return false;
+    $response=wp_remote_post($url,array(
+        'timeout'=>5,'redirection'=>0,
+        'headers'=>array('Content-Type'=>'application/json',
+            'X-SalesOS-Signature'=>'sha256='.hash_hmac('sha256',$body,$secret),
+            'Idempotency-Key'=>$id),
+        'body'=>$body,
+    ));
+    if (is_wp_error($response)) return false;
+    $code=(int) wp_remote_retrieve_response_code($response);
+    return $code>=200 && $code<300;
+}
 function lp_dem_submit($request) {
     if (!lp_dem_origin_allowed()) return lp_dem_error('origin',403);
     if (strlen($request->get_body()) > 12000 || stripos((string)$request->get_header('content-type'),'application/json')!==0) return lp_dem_error('payload',415);
     $d=$request->get_json_params();
     if(!is_array($d) || ($d['consent']??null)!==true || ($d['website']??'')!=='' || !is_numeric($d['elapsed_ms']??null) || $d['elapsed_ms']<1500) return lp_dem_error('validation',422);
-    $limits=array('name'=>120,'phone'=>25,'email'=>180,'company'=>160,'industry'=>100,'service'=>100,'budget'=>100,'message'=>2500,'topic'=>120,'source'=>60,'utm_source'=>48,'utm_medium'=>48,'utm_campaign'=>48,'business_website'=>250,'extra'=>2500);
+    $limits=array('name'=>120,'phone'=>25,'email'=>180,'company'=>160,'industry'=>100,'service'=>100,'budget'=>100,'message'=>2500,'topic'=>120,'source'=>60,'utm_source'=>48,'utm_medium'=>48,'utm_campaign'=>48,'utm_term'=>48,'utm_content'=>48,'landing_page'=>250,'referrer'=>250,'consent_text_version'=>60,'business_website'=>250,'extra'=>2500);
     $fields=array();
     foreach($limits as $key=>$max) {
         $value=$d[$key]??'';
@@ -96,7 +135,11 @@ function lp_dem_submit($request) {
     // Recipient and subject are fixed. User text is body only, never a mail header.
     $ok=wp_mail(LP_DEM_RECIPIENTS,'New Lazy Plex website enquiry',implode("\n",$lines),array('Content-Type: text/plain; charset=UTF-8'));
     if(!$ok) { delete_option($receipt); return lp_dem_error('mail_unavailable',503); }
-    return new WP_REST_Response(array('accepted'=>true,'reference'=>$id),200);
+    // Email acceptance is the user-facing contract. SalesOS forwarding is
+    // best-effort here; failure is reported in the response for monitoring
+    // without asking the visitor to resubmit and create a duplicate.
+    $forwarded=lp_dem_forward_salesos($fields,$id);
+    return new WP_REST_Response(array('accepted'=>true,'reference'=>$id,'salesos_forwarded'=>$forwarded),200);
 }
 
 /** Preserve the original shortcode in saved content for rollback. Only replace the
@@ -105,7 +148,7 @@ add_filter('pre_do_shortcode_tag',function($return,$tag,$atts,$match) {
     if ($tag!=='contact-form' || is_admin() || !is_page(array(407,411,157,539,557))) return $return;
     $page=(int)get_queried_object_id();
     $audit=$page===557; $proposal=$page===539;
-    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.1.2',true);
+    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.2.0',true);
     $id=wp_unique_id('lp-dem-');
     ob_start();
     ?>

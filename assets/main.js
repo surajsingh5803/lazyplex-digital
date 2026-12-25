@@ -3,7 +3,7 @@ const WA_NUMBER = "917257919567";
 const lpPreview = !!document.querySelector('meta[name="lp-preview"]');
 // Only non-sensitive, short UTM labels are retained in this tab for enquiry routing.
 // No names, phone numbers, emails, query strings or form messages are stored here.
-const campaignFields = ["utm_source", "utm_medium", "utm_campaign"];
+const campaignFields = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const safeCampaignValue = value => typeof value === "string" && /^[a-z0-9][a-z0-9_.-]{0,47}$/i.test(value) ? value.toLowerCase() : "";
 const pageParams = new URLSearchParams(window.location.search);
 const incomingCampaign = Object.fromEntries(campaignFields.map(key => [key, safeCampaignValue(pageParams.get(key))]));
@@ -136,9 +136,12 @@ if (form) {
     const payload = {
       name:get('name'),phone:get('phone'),email:get('email'),company:get('company'),
       industry:get('industry'),service:selectedService,budget:get('budget'),message:get('message'),
-      website:get('website'),consent:get('consent') === 'yes',elapsed_ms:Date.now()-loadedAt,
+      website:get('website'),consent:get('consent') === 'yes',consent_to_contact:get('consent') === 'yes',
+      consent_text_version:'digital-contact-v1',elapsed_ms:Date.now()-loadedAt,
       topic:Object.prototype.hasOwnProperty.call(focusNames,focus)?focusNames[focus]:'',
-      source:safeSource,...campaignContext
+      source:safeSource||'digital-contact',landing_page:window.location.pathname,
+      referrer:(()=>{try{return document.referrer?new URL(document.referrer).hostname:''}catch{return ''}})(),
+      ...campaignContext
     };
     if (!requestId) requestId = Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
     pending = true;

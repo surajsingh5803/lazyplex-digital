@@ -1,0 +1,10 @@
+import assert from 'node:assert';
+import fs from 'node:fs';
+const php = fs.readFileSync('wordpress/lazyplex-digital-enquiry/lazyplex-digital-enquiry.php','utf8');
+const main = fs.readFileSync('assets/main.js','utf8');
+const corp = fs.readFileSync('wordpress/lazyplex-digital-enquiry/assets/corporate-enquiry.js','utf8');
+for (const s of ['LP_SALESOS_WEBHOOK_URL','LP_SALESOS_WEBHOOK_SECRET','X-SalesOS-Signature','hash_hmac','Idempotency-Key','consent_to_contact','utm_term','utm_content','landing_page','salesos_forwarded']) assert(php.includes(s), 'php missing '+s);
+for (const s of ['utm_term','utm_content','consent_to_contact','consent_text_version','landing_page','referrer']) assert(main.includes(s), 'main missing '+s);
+for (const s of ['utm_term','consent_to_contact','landing_page']) assert(corp.includes(s), 'corp missing '+s);
+assert(!/DIGITAL_ENQUIRY_WEBHOOK_SECRET\s*=\s*['"][^'"]+/.test(php+main+corp), 'secret value in code');
+console.log('SALESOS SIGNER STATIC PASS');
