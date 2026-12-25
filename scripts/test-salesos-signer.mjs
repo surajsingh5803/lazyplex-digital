@@ -8,3 +8,18 @@ for (const s of ['utm_term','utm_content','consent_to_contact','consent_text_ver
 for (const s of ['utm_term','consent_to_contact','landing_page']) assert(corp.includes(s), 'corp missing '+s);
 assert(!/DIGITAL_ENQUIRY_WEBHOOK_SECRET\s*=\s*['"][^'"]+/.test(php+main+corp), 'secret value in code');
 console.log('SALESOS SIGNER STATIC PASS');
+// 422 regression guard: payload must be clamped to SalesOS EnquiryIn maxima,
+// email normalised (Digital form email is optional, SalesOS EmailStr is
+// required), and failures logged with status/detail only, never PII/secret.
+for (const s of ["lp_dem_clamp($fields['name'],160)","lp_dem_clamp($email,180)",
+  "lp_dem_clamp($fields['phone'],50)","lp_dem_clamp($fields['company'],220)",
+  "lp_dem_clamp($fields['business_website'],700)","lp_dem_clamp($fields['service'],160)",
+  "lp_dem_clamp($message,5000)",",60)",",250)",",700)",
+  "'enquiry+'.$id.'@lazyplex.com'","[No email provided - phone follow-up]",
+  "in_array($segment,array('builder','clinic','software','other','unknown'),true)",
+  "wp_remote_retrieve_body($response)","error_log('lp_dem salesos forward failed ref='"])
+  assert(php.includes(s), 'php 422-fix missing '+s);
+assert(!/error_log\([^)]*\$fields/.test(php), 'error_log must not include visitor fields');
+assert(!/error_log\([^)]*\$secret/.test(php), 'error_log must not include secret');
+assert(!/error_log\([^)]*\$body/.test(php), 'error_log must not include payload body');
+console.log('SALESOS 422 NORMALISATION PASS');

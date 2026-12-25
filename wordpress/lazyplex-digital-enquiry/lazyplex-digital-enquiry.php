@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lazy Plex Digital Enquiry Mail
  * Description: Receives explicit Digital contact submissions and emails the fixed business inbox.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Lazy Plex
  * License: GPL-2.0-or-later
  */
@@ -69,6 +69,12 @@ register_deactivation_hook(__FILE__,function(){wp_clear_scheduled_hook('lp_dem_c
 // LP_SALESOS_WEBHOOK_SECRET (same value as SalesOS
 // DIGITAL_ENQUIRY_WEBHOOK_SECRET in Render). Never put the secret in git,
 // browser code, or plugin options. Missing config = email-only, fail safe.
+// Clamp a string to a SalesOS schema maximum (characters, not bytes).
+function lp_dem_clamp($value,$max) {
+    $value=(string) $value;
+    if (function_exists('mb_substr')) return mb_substr($value,0,$max,'UTF-8');
+    return substr($value,0,$max);
+}
 function lp_dem_forward_salesos($fields,$id) {
     if (!defined('LP_SALESOS_WEBHOOK_URL') || !defined('LP_SALESOS_WEBHOOK_SECRET')) return false;
     $url=(string) LP_SALESOS_WEBHOOK_URL; $secret=(string) LP_SALESOS_WEBHOOK_SECRET;
@@ -78,17 +84,39 @@ function lp_dem_forward_salesos($fields,$id) {
     if (strpos($industry,'real estate')!==false) $segment='builder';
     elseif (strpos($industry,'health')!==false) $segment='clinic';
     elseif (strpos($industry,'software')!==false || strpos(strtolower($fields['service']),'software')!==false || strpos(strtolower($fields['service']),'crm')!==false) $segment='software';
+    if (!in_array($segment,array('builder','clinic','software','other','unknown'),true)) $segment='other';
+    // SalesOS EnquiryIn requires a valid email (EmailStr), but the Digital
+    // form makes email optional and phone required. Forwarding an empty or
+    // invalid email returns HTTP 422 and the lead never reaches the CRM.
+    // Use a deterministic synthetic routing address for phone-only
+    // enquiries and mark the message so nobody treats it as a real inbox.
+    $email=strtolower(trim($fields['email']));
+    $message=$fields['message'];
+    if ($email==='' || !is_email($email)) {
+        $email='enquiry+'.$id.'@lazyplex.com';
+        $message="[No email provided - phone follow-up]\n".$message;
+    }
+    // Maxima mirror SalesOS app/revenue_core.py EnquiryIn exactly.
     $payload=array(
-        'name'=>$fields['name'],'email'=>$fields['email'],'phone'=>$fields['phone'],
-        'company'=>$fields['company'],'website'=>$fields['business_website'],
-        'icp_segment'=>$segment,'service_interest'=>$fields['service'],
-        'message'=>$fields['message'],'consent_to_contact'=>true,
-        'consent_text_version'=>$fields['consent_text_version']!==''?$fields['consent_text_version']:'digital-contact-v1',
-        'source'=>$fields['source']!==''?$fields['source']:'digital-contact',
-        'external_id'=>$id,'utm_source'=>$fields['utm_source'],'utm_medium'=>$fields['utm_medium'],
-        'utm_campaign'=>$fields['utm_campaign'],'utm_term'=>$fields['utm_term'],
-        'utm_content'=>$fields['utm_content'],'landing_page'=>$fields['landing_page'],
-        'referrer'=>$fields['referrer'],
+        'name'=>lp_dem_clamp($fields['name'],160),
+        'email'=>lp_dem_clamp($email,180),
+        'phone'=>lp_dem_clamp($fields['phone'],50),
+        'company'=>lp_dem_clamp($fields['company'],220),
+        'website'=>lp_dem_clamp($fields['business_website'],700),
+        'icp_segment'=>$segment,
+        'service_interest'=>lp_dem_clamp($fields['service'],160),
+        'message'=>lp_dem_clamp($message,5000),
+        'consent_to_contact'=>true,
+        'consent_text_version'=>lp_dem_clamp($fields['consent_text_version']!==''?$fields['consent_text_version']:'digital-contact-v1',60),
+        'source'=>lp_dem_clamp($fields['source']!==''?$fields['source']:'digital-contact',60),
+        'external_id'=>lp_dem_clamp($id,250),
+        'utm_source'=>lp_dem_clamp($fields['utm_source'],160),
+        'utm_medium'=>lp_dem_clamp($fields['utm_medium'],160),
+        'utm_campaign'=>lp_dem_clamp($fields['utm_campaign'],160),
+        'utm_term'=>lp_dem_clamp($fields['utm_term'],160),
+        'utm_content'=>lp_dem_clamp($fields['utm_content'],160),
+        'landing_page'=>lp_dem_clamp($fields['landing_page'],700),
+        'referrer'=>lp_dem_clamp($fields['referrer'],700),
     );
     $body=wp_json_encode($payload);
     if ($body===false) return false;
@@ -99,9 +127,22 @@ function lp_dem_forward_salesos($fields,$id) {
             'Idempotency-Key'=>$id),
         'body'=>$body,
     ));
-    if (is_wp_error($response)) return false;
+    if (is_wp_error($response)) {
+        error_log('lp_dem salesos forward failed ref='.$id.' transport='.$response->get_error_code());
+        return false;
+    }
     $code=(int) wp_remote_retrieve_response_code($response);
-    return $code>=200 && $code<300;
+    if ($code>=200 && $code<300) return true;
+    // Log status and the SalesOS detail only. SalesOS 422 detail lists
+    // field names, never values. Strip anything outside a safe charset so
+    // no visitor PII or secret can reach the log even if that changes.
+    $detail='';
+    $decoded=json_decode((string) wp_remote_retrieve_body($response),true);
+    if (is_array($decoded) && isset($decoded['detail']) && is_string($decoded['detail'])) {
+        $detail=substr(preg_replace('/[^A-Za-z0-9_:; ,.-]/','',$decoded['detail']),0,200);
+    }
+    error_log('lp_dem salesos forward failed ref='.$id.' status='.$code.' detail='.$detail);
+    return false;
 }
 function lp_dem_submit($request) {
     if (!lp_dem_origin_allowed()) return lp_dem_error('origin',403);
@@ -148,7 +189,7 @@ add_filter('pre_do_shortcode_tag',function($return,$tag,$atts,$match) {
     if ($tag!=='contact-form' || is_admin() || !is_page(array(407,411,157,539,557))) return $return;
     $page=(int)get_queried_object_id();
     $audit=$page===557; $proposal=$page===539;
-    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.2.0',true);
+    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.2.1',true);
     $id=wp_unique_id('lp-dem-');
     ob_start();
     ?>
