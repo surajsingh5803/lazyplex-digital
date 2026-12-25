@@ -153,10 +153,17 @@ if (form) {
         headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,request_id:requestId})});
       const result=await response.json();
       if (!response.ok || result?.accepted!==true || result?.reference!==requestId) {
-        if (response.status===422) {
-          status.textContent='Please check the required fields and try again.';
+        if (response.status===403) {
+          status.textContent='Your enquiry was not accepted from this page. Please use the alternate enquiry form or direct contact details below.';
+        } else if (response.status===409) {
+          uncertain=true;
+          status.textContent='This enquiry has already been received or is pending. Please do not submit it again. Reference: '+requestId+'.';
+        } else if (response.status===422) {
+          status.textContent='Please wait a moment, check the required fields and try again.';
         } else if (response.status===429) {
           status.textContent='Too many enquiries. Please try later or use the direct contact details below.';
+        } else if (response.status===503) {
+          status.textContent='Your enquiry was not accepted because email delivery is temporarily unavailable. Please try again in a few minutes or use the direct contact details below.';
         } else {
           uncertain=true;
           status.textContent='Email delivery could not be confirmed (HTTP '+response.status+'). Please use the direct contact details below and mention reference '+requestId+'.';
@@ -188,7 +195,7 @@ if (form) {
 // a minimal DOM and intentionally skip this browser-only enhancement.
 if (!lpPreview && typeof document.createElement === "function" && document.head && document.head.appendChild) {
   const analyticsScript = document.createElement("script");
-  analyticsScript.src = "/assets/analytics.js?v=20261224-email";
+  analyticsScript.src = "/assets/analytics.js?v=20261225-email3";
   analyticsScript.defer = true;
   document.head.appendChild(analyticsScript);
 }

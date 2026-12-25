@@ -43,7 +43,7 @@
       const eventParams = {send_to: ID};
       if (typeof item.service === "string" && /^[a-z0-9-]{1,100}$/.test(item.service))
         eventParams.service = item.service;
-      if (typeof item.industry === "string" && item.industry.length <= 80)
+      if (typeof item.industry === "string" && /^[A-Za-z][A-Za-z &/-]{0,79}$/.test(item.industry))
         eventParams.industry = item.industry;
       if (typeof item.source === "string" && /^[a-z0-9-]{1,60}$/.test(item.source))
         eventParams.source = item.source;
