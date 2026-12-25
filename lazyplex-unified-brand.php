@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lazy Plex Unified Brand
  * Description: Brings lazyplex.com into the same visual family as digital.lazyplex.com while preserving WordPress and Elementor content, WooCommerce, forms and URL structure.
- * Version: 2.0.6
+ * Version: 2.0.8
  * Author: Lazy Plex
  * License: GPL-2.0-or-later
  */
@@ -17,14 +17,64 @@ function lp_brand_use_shared_shell() {
 
 add_action('wp_enqueue_scripts', function () {
     if (is_admin()) return;
+    // Request the same licensed font families directly rather than waiting for
+    // the shared stylesheet's nested @import to be downloaded and parsed.
+    wp_enqueue_style(
+        'lazyplex-brand-fonts',
+        'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap',
+        array(),
+        null,
+        'all'
+    );
     wp_enqueue_style(
         'lazyplex-unified-brand',
         plugins_url('assets/lazyplex-unified.css', __FILE__),
-        array(),
-        '2.0.6',
+        array('lazyplex-brand-fonts'),
+        '2.0.8',
         'all'
     );
 }, 60);
+
+// Only the verified native corporate homepage uses system typography in its
+// authored content. Fail open if its identity, native markup or editor changes.
+function lp_brand_is_native_corporate_home() {
+    if (is_admin() || is_customize_preview() || !is_front_page() || 407 !== (int) get_queried_object_id()) return false;
+    if ('builder' === get_post_meta(407, '_elementor_edit_mode', true)) return false;
+    $content = get_post_field('post_content', 407);
+    return is_string($content)
+        && false !== strpos($content, '<!-- wp:html -->')
+        && false !== strpos($content, 'class="lpco"')
+        && false === stripos($content, 'elementor-element');
+}
+
+add_action('wp_enqueue_scripts', function () {
+    if (!lp_brand_is_native_corporate_home()) return;
+    wp_dequeue_style('elementor-gf-spacegrotesk');
+    wp_dequeue_style('elementor-gf-inter');
+}, PHP_INT_MAX);
+
+// Elementor also emits these font styles after the enqueue hook. Suppress
+// only their final tags on the same verified native page; retain all other
+// CSS, scripts, pages, and the direct shared brand fonts.
+add_filter('style_loader_tag', function ($tag, $handle) {
+    if (lp_brand_is_native_corporate_home() &&
+        in_array($handle, array('elementor-gf-spacegrotesk', 'elementor-gf-inter'), true)) {
+        return '';
+    }
+    return $tag;
+}, PHP_INT_MAX, 2);
+
+// This asset is copied to staging together with the media library. Resolve
+// its exact versioned filename from the current site's attachment; never
+// force a cross-site request from a staging preview.
+function lp_brand_logo_url() {
+    $url = wp_get_attachment_url(800);
+    $path = $url ? wp_parse_url($url, PHP_URL_PATH) : '';
+    if (is_string($path) && 'lazyplex-brand-logo-781eb44a.webp' === wp_basename($path)) {
+        return $url;
+    }
+    return 'https://digital.lazyplex.com/assets/lazyplex-logo.webp';
+}
 
 /** Assigned WordPress menus are the single source of truth. */
 function lp_brand_render_menu($location, $id, $class) {
@@ -45,7 +95,7 @@ add_action('wp_body_open', function () {
     <header class="lpbrand-header" role="banner">
       <div class="lpbrand-container lpbrand-nav">
         <a class="lpbrand-wordmark" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Lazy Plex — Business · Technology · Innovation — home">
-          <span class="lpbrand-mark"><img width="42" height="42" alt="Lazy Plex" loading="eager" decoding="async" src="https://digital.lazyplex.com/assets/lazyplex-logo.webp"></span>
+          <span class="lpbrand-mark"><img width="42" height="42" alt="Lazy Plex" loading="eager" decoding="async" src="<?php echo esc_url(lp_brand_logo_url()); ?>"></span>
           <span class="lpbrand-name">LAZY PLEX <small>BUSINESS · TECHNOLOGY · INNOVATION</small></span>
         </a>
         <nav class="lpbrand-desktop" aria-label="Main navigation">
