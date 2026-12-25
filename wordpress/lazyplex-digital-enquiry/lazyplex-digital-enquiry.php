@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lazy Plex Digital Enquiry Mail
  * Description: Receives explicit Digital contact submissions and emails the fixed business inbox.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Author: Lazy Plex
  * License: GPL-2.0-or-later
  */
@@ -75,6 +75,15 @@ function lp_dem_clamp($value,$max) {
     if (function_exists('mb_substr')) return mb_substr($value,0,$max,'UTF-8');
     return substr($value,0,$max);
 }
+// Forward-failure alert: reference + status only, never visitor PII or
+// secrets. Rate-limited to 5 alerts/hour so an outage cannot flood inboxes.
+function lp_dem_forward_alert($id,$status) {
+    error_log('lp_dem salesos forward failed ref='.$id.' status='.$status);
+    if (!lp_dem_slot('forward-alert',5,3600)) return;
+    wp_mail(LP_DEM_RECIPIENTS,'[Lazy Plex] SalesOS enquiry forwarding failed',
+        "An accepted website enquiry could not be forwarded to SalesOS.\nReference: ".$id."\nStatus: ".$status."\nThe enquiry email was still delivered. Check SalesOS health and replay from the inbox reference if needed. No visitor details are included in this alert.",
+        array('Content-Type: text/plain; charset=UTF-8'));
+}
 function lp_dem_forward_salesos($fields,$id) {
     if (!defined('LP_SALESOS_WEBHOOK_URL') || !defined('LP_SALESOS_WEBHOOK_SECRET')) return false;
     $url=(string) LP_SALESOS_WEBHOOK_URL; $secret=(string) LP_SALESOS_WEBHOOK_SECRET;
@@ -107,7 +116,7 @@ function lp_dem_forward_salesos($fields,$id) {
         'service_interest'=>lp_dem_clamp($fields['service'],160),
         'message'=>lp_dem_clamp($message,5000),
         'consent_to_contact'=>true,
-        'consent_text_version'=>lp_dem_clamp($fields['consent_text_version']!==''?$fields['consent_text_version']:'digital-contact-v1',60),
+        'consent_text_version'=>lp_dem_clamp($fields['consent_text_version']!==''?$fields['consent_text_version']:'digital-contact-v2',60),
         'source'=>lp_dem_clamp($fields['source']!==''?$fields['source']:'digital-contact',60),
         'external_id'=>lp_dem_clamp($id,250),
         'utm_source'=>lp_dem_clamp($fields['utm_source'],160),
@@ -128,7 +137,7 @@ function lp_dem_forward_salesos($fields,$id) {
         'body'=>$body,
     ));
     if (is_wp_error($response)) {
-        error_log('lp_dem salesos forward failed ref='.$id.' transport='.$response->get_error_code());
+        lp_dem_forward_alert($id,'transport:'.$response->get_error_code());
         return false;
     }
     $code=(int) wp_remote_retrieve_response_code($response);
@@ -141,7 +150,8 @@ function lp_dem_forward_salesos($fields,$id) {
     if (is_array($decoded) && isset($decoded['detail']) && is_string($decoded['detail'])) {
         $detail=substr(preg_replace('/[^A-Za-z0-9_:; ,.-]/','',$decoded['detail']),0,200);
     }
-    error_log('lp_dem salesos forward failed ref='.$id.' status='.$code.' detail='.$detail);
+    error_log('lp_dem salesos forward detail ref='.$id.' detail='.$detail);
+    lp_dem_forward_alert($id,(string)$code);
     return false;
 }
 function lp_dem_submit($request) {
@@ -189,7 +199,7 @@ add_filter('pre_do_shortcode_tag',function($return,$tag,$atts,$match) {
     if ($tag!=='contact-form' || is_admin() || !is_page(array(407,411,157,539,557))) return $return;
     $page=(int)get_queried_object_id();
     $audit=$page===557; $proposal=$page===539;
-    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.2.1',true);
+    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.2.2',true);
     $id=wp_unique_id('lp-dem-');
     ob_start();
     ?>
@@ -214,7 +224,7 @@ add_filter('pre_do_shortcode_tag',function($return,$tag,$atts,$match) {
       <label>Tell us about your requirements<textarea name="message" minlength="10" maxlength="2500" required></textarea></label>
       <?php endif; ?>
       <div class="lp-dem-hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label class="lp-dem-consent"><input name="consent" type="checkbox" value="yes" required><span>I consent to Lazy Plex using these details to respond via email or phone. Both submit options email the Lazy Plex team. The optional WhatsApp choice opens a separate reference-only chat. Do not include sensitive information. <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy policy</a>.</span></label>
+      <label class="lp-dem-consent"><input name="consent" type="checkbox" value="yes" required><span>I consent to Lazy Plex using these details to respond via email or phone. Both submit options email the Lazy Plex team and store the enquiry in our internal SalesOS CRM for follow-up. The optional WhatsApp choice opens a separate reference-only chat. Do not include sensitive information. <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy policy</a>.</span></label>
       <div class="lp-dem-actions"><button disabled type="submit"><?php echo esc_html($audit?'Request a growth audit':($proposal?'Request a proposal':'Submit enquiry')); ?></button><button disabled type="submit" data-wa>Submit &amp; continue to WhatsApp</button></div>
       <p role="status" aria-live="polite" data-status>Submit your details or continue to WhatsApp after email acceptance.</p>
       <p>For direct contact email <a href="mailto:info@lazyplex.com">info@lazyplex.com</a>.</p>

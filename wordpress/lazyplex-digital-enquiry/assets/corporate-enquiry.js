@@ -7,10 +7,18 @@ document.querySelectorAll('form[data-lp-email-enquiry]').forEach(form=>{
    const data=new FormData(form),value=k=>String(data.get(k)||'').trim(),wa=ev.submitter?.hasAttribute('data-wa');
    const payload=Object.fromEntries(['name','phone','email','company','industry','service','message','website','business_website','extra'].map(k=>[k,value(k)]));
    const qp=new URLSearchParams(window.location.search),safe=v=>/^[a-z0-9][a-z0-9_.-]{0,47}$/i.test(v||'')?v.toLowerCase():'';
-   ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>payload[k]=safe(qp.get(k)));
-   payload.landing_page=window.location.pathname;
-   try{payload.referrer=document.referrer?new URL(document.referrer).hostname:''}catch{payload.referrer=''}
-   payload.consent_text_version='corporate-contact-v1';
+   // First-touch attribution for this tab session; never overwrite.
+   let ft=null;try{ft=JSON.parse(sessionStorage.getItem('lp_first_touch')||'null')}catch{}
+   if(!ft||typeof ft!=='object'){
+     ft={landing_page:window.location.pathname,referrer:''};
+     try{ft.referrer=document.referrer?new URL(document.referrer).hostname:''}catch{}
+     ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>ft[k]=safe(qp.get(k)));
+     try{sessionStorage.setItem('lp_first_touch',JSON.stringify(ft))}catch{}
+   }
+   ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>payload[k]=safe(ft[k]));
+   payload.landing_page=/^\/[a-z0-9\/_-]{0,200}$/i.test(ft.landing_page||'')?ft.landing_page:window.location.pathname;
+   payload.referrer=/^[a-z0-9.-]{1,120}$/i.test(ft.referrer||'')?ft.referrer:'';
+   payload.consent_text_version='corporate-contact-v2';
    if(!id) id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
    busy=true;buttons.forEach(b=>b.disabled=true);status.textContent='Sending enquiry…';
    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);

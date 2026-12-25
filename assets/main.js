@@ -8,15 +8,20 @@ const safeCampaignValue = value => typeof value === "string" && /^[a-z0-9][a-z0-
 const pageParams = new URLSearchParams(window.location.search);
 const incomingCampaign = Object.fromEntries(campaignFields.map(key => [key, safeCampaignValue(pageParams.get(key))]));
 let campaignContext = {...incomingCampaign};
+// First-touch attribution: the first campaign labels, landing page and
+// referrer host seen in this tab session win; later pages never overwrite.
+let firstTouch = {landing_page: window.location.pathname,
+  referrer: (()=>{try{return document.referrer?new URL(document.referrer).hostname:''}catch{return ''}})()};
 try {
   const key = "lazyplex_campaign_session";
-  if (campaignFields.some(k => incomingCampaign[k])) {
-    window.sessionStorage.setItem(key, JSON.stringify({...incomingCampaign, savedAt: Date.now()}));
-  } else {
-    const stored = JSON.parse(window.sessionStorage.getItem(key) || "null");
-    if (stored && Number.isFinite(stored.savedAt) && Date.now() >= stored.savedAt && Date.now() - stored.savedAt < 30 * 60 * 1000) {
-      campaignContext = Object.fromEntries(campaignFields.map(k => [k, safeCampaignValue(stored[k])]));
-    }
+  const stored = JSON.parse(window.sessionStorage.getItem(key) || "null");
+  const fresh = stored && Number.isFinite(stored.savedAt) && Date.now() >= stored.savedAt && Date.now() - stored.savedAt < 30 * 60 * 1000;
+  if (fresh && campaignFields.some(k => safeCampaignValue(stored[k]))) {
+    campaignContext = Object.fromEntries(campaignFields.map(k => [k, safeCampaignValue(stored[k])]));
+    if (typeof stored.landing_page === "string" && /^\/[a-z0-9\/_-]{0,200}$/i.test(stored.landing_page)) firstTouch.landing_page = stored.landing_page;
+    if (typeof stored.referrer === "string" && /^[a-z0-9.-]{1,120}$/i.test(stored.referrer)) firstTouch.referrer = stored.referrer;
+  } else if (campaignFields.some(k => incomingCampaign[k])) {
+    window.sessionStorage.setItem(key, JSON.stringify({...incomingCampaign, ...firstTouch, savedAt: Date.now()}));
   }
 } catch {
   // Browsers that disable session storage still support the contact form.
@@ -137,10 +142,10 @@ if (form) {
       name:get('name'),phone:get('phone'),email:get('email'),company:get('company'),
       industry:get('industry'),service:selectedService,budget:get('budget'),message:get('message'),
       website:get('website'),consent:get('consent') === 'yes',consent_to_contact:get('consent') === 'yes',
-      consent_text_version:'digital-contact-v1',elapsed_ms:Date.now()-loadedAt,
+      consent_text_version:'digital-contact-v2',elapsed_ms:Date.now()-loadedAt,
       topic:Object.prototype.hasOwnProperty.call(focusNames,focus)?focusNames[focus]:'',
-      source:safeSource||'digital-contact',landing_page:window.location.pathname,
-      referrer:(()=>{try{return document.referrer?new URL(document.referrer).hostname:''}catch{return ''}})(),
+      source:safeSource||'digital-contact',landing_page:firstTouch.landing_page,
+      referrer:firstTouch.referrer,
       ...campaignContext
     };
     if (!requestId) requestId = Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
