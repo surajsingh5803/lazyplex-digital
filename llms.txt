@@ -80,3 +80,5 @@ This file is a voluntary navigation aid for tools that choose to read it. No sea
 
 - [Builder Lead-to-Visit Pilot](https://digital.lazyplex.com/real-estate-lead-to-site-visit-system/): Rs 9,999 setup for 14 days plus Rs 1,500 per shown qualified site visit. No GST is charged, collected, or added; invoices are non-GST. No booking guarantee.
 - [Clinic Consultation Pilot](https://digital.lazyplex.com/clinic-consultation-booking-system/): Rs 9,999 setup for 14 days plus Rs 750 per shown consultation. No GST is charged, collected, or added; invoices are non-GST. No patient guarantee.
+
+- Ranchi builder marketing (pay per shown site visit pilot): https://digital.lazyplex.com/locations/ranchi/
