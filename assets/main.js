@@ -139,7 +139,7 @@ if (form) {
     const get = name => String(d.get(name) || '').trim();
     const selectedService = serviceInput.options[serviceInput.selectedIndex]?.text || '';
     const payload = {
-      name:get('name'),phone:get('phone'),email:get('email'),company:get('company'),
+      name:get('name'),phone:get('phone'),email:get('email'),company:get('company'),country:get('country'),timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),locale:(navigator.language||''),
       industry:get('industry'),service:selectedService,budget:get('budget'),message:get('message'),
       website:get('website'),consent:get('consent') === 'yes',consent_to_contact:get('consent') === 'yes',
       consent_text_version:'digital-contact-v2',elapsed_ms:Date.now()-loadedAt,

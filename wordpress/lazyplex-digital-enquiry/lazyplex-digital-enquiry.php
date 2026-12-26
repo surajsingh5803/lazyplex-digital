@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lazy Plex Digital Enquiry Mail
  * Description: Receives explicit Digital contact submissions and emails the fixed business inbox.
- * Version: 1.2.3
+ * Version: 1.2.4
  * Author: Lazy Plex
  * License: GPL-2.0-or-later
  */
@@ -209,6 +209,12 @@ function lp_dem_forward_salesos($fields,$id) {
         'utm_content'=>lp_dem_clamp($fields['utm_content'],160),
         'landing_page'=>lp_dem_clamp($fields['landing_page'],700),
         'referrer'=>lp_dem_clamp($fields['referrer'],700),
+        // Geo catalog routing: optional form country + consented
+        // timezone/locale + IP country code only (raw IP never forwarded).
+        'country'=>lp_dem_clamp($fields['country']??'',80),
+        'ip_country'=>lp_dem_clamp(strtoupper(substr(sanitize_text_field($_SERVER['HTTP_CF_IPCOUNTRY']??''),0,2)),8),
+        'timezone'=>lp_dem_clamp($fields['timezone']??'',80),
+        'locale'=>lp_dem_clamp($fields['locale']??'',20),
     );
     $body=wp_json_encode($payload);
     if ($body===false) return false;
@@ -234,7 +240,7 @@ function lp_dem_submit($request) {
     if (strlen($request->get_body()) > 12000 || stripos((string)$request->get_header('content-type'),'application/json')!==0) return lp_dem_error('payload',415);
     $d=$request->get_json_params();
     if(!is_array($d) || ($d['consent']??null)!==true || ($d['website']??'')!=='' || !is_numeric($d['elapsed_ms']??null) || $d['elapsed_ms']<1500) return lp_dem_error('validation',422);
-    $limits=array('name'=>120,'phone'=>25,'email'=>180,'company'=>160,'industry'=>100,'service'=>100,'budget'=>100,'message'=>2500,'topic'=>120,'source'=>60,'utm_source'=>48,'utm_medium'=>48,'utm_campaign'=>48,'utm_term'=>48,'utm_content'=>48,'landing_page'=>250,'referrer'=>250,'consent_text_version'=>60,'business_website'=>250,'extra'=>2500);
+    $limits=array('name'=>120,'phone'=>25,'email'=>180,'company'=>160,'industry'=>100,'service'=>100,'budget'=>100,'message'=>2500,'topic'=>120,'source'=>60,'utm_source'=>48,'utm_medium'=>48,'utm_campaign'=>48,'utm_term'=>48,'utm_content'=>48,'landing_page'=>250,'referrer'=>250,'consent_text_version'=>60,'business_website'=>250,'extra'=>2500,'country'=>80,'timezone'=>80,'locale'=>20);
     $fields=array();
     foreach($limits as $key=>$max) {
         $value=$d[$key]??'';
@@ -274,7 +280,7 @@ add_filter('pre_do_shortcode_tag',function($return,$tag,$atts,$match) {
     if ($tag!=='contact-form' || is_admin() || !is_page(array(407,411,157,539,557))) return $return;
     $page=(int)get_queried_object_id();
     $audit=$page===557; $proposal=$page===539;
-    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.2.3',true);
+    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.2.4',true);
     $id=wp_unique_id('lp-dem-');
     ob_start();
     ?>
