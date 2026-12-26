@@ -1,4 +1,4 @@
-// Consent v2 + first-touch + plugin v1.2.2 static checks. Run: node scripts/test-consent-v2.mjs
+// Consent v2 + first-touch + plugin v1.2.3 static checks. Run: node scripts/test-consent-v2.mjs
 import { readFileSync } from "node:fs";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 let fail = 0;
@@ -12,7 +12,7 @@ check("contact SalesOS disclosure", contact.includes("internal SalesOS CRM"));
 check("privacy SalesOS disclosure", privacy.includes("internal SalesOS CRM") && privacy.includes("26 December 2026"));
 check("first-touch main", main.includes("First-touch attribution") && main.includes("firstTouch.landing_page"));
 check("first-touch corporate", corp.includes("lp_first_touch"));
-check("plugin 1.2.2", php.includes("Version: 1.2.2") && php.includes("'1.2.2'"));
+check("plugin 1.2.3", php.includes("Version: 1.2.3") && php.includes("'1.2.3'"));
 check("forward alert no PII", php.includes("lp_dem_forward_alert") && php.includes("No visitor details are included"));
 check("alert rate limited", php.includes("lp_dem_slot('forward-alert',5,3600)"));
 check("no secret in plugin", !/LP_SALESOS_WEBHOOK_SECRET\s*=\s*['"][^'"]+['"]/.test(php));

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lazy Plex Digital Enquiry Mail
  * Description: Receives explicit Digital contact submissions and emails the fixed business inbox.
- * Version: 1.2.2
+ * Version: 1.2.3
  * Author: Lazy Plex
  * License: GPL-2.0-or-later
  */
@@ -84,6 +84,89 @@ function lp_dem_forward_alert($id,$status) {
         "An accepted website enquiry could not be forwarded to SalesOS.\nReference: ".$id."\nStatus: ".$status."\nThe enquiry email was still delivered. Check SalesOS health and replay from the inbox reference if needed. No visitor details are included in this alert.",
         array('Content-Type: text/plain; charset=UTF-8'));
 }
+
+// Durable encrypted outbox: a transient SalesOS/Render transport failure
+// (cold start, timeout, 5xx) must not lose an accepted enquiry. The exact
+// signed body is encrypted at rest with a site-salt-derived key, retried by
+// WP-Cron with backoff and the same Idempotency-Key, and deleted on success.
+// Failure email is sent only after retries are exhausted (or a permanent
+// 4xx), never on the first transient failure.
+function lp_dem_outbox_key($id){return 'lp_dem_outbox_'.hash_hmac('sha256',$id,wp_salt('nonce'));}
+function lp_dem_outbox_encrypt($plain){
+    if(!function_exists('openssl_encrypt')) return false;
+    $key=hash('sha256',wp_salt('auth').'|lp-dem-outbox',true);
+    $iv=random_bytes(12); $tag='';
+    $cipher=openssl_encrypt($plain,'aes-256-gcm',$key,OPENSSL_RAW_DATA,$iv,$tag);
+    if($cipher===false) return false;
+    return base64_encode($iv.$tag.$cipher);
+}
+function lp_dem_outbox_decrypt($encoded){
+    if(!function_exists('openssl_decrypt')) return false;
+    $raw=base64_decode((string)$encoded,true);
+    if($raw===false||strlen($raw)<29) return false;
+    $key=hash('sha256',wp_salt('auth').'|lp-dem-outbox',true);
+    return openssl_decrypt(substr($raw,28),'aes-256-gcm',$key,OPENSSL_RAW_DATA,substr($raw,0,12),substr($raw,12,16));
+}
+function lp_dem_outbox_enqueue($id,$body){
+    $cipher=lp_dem_outbox_encrypt($body);
+    if($cipher===false) return false;
+    $record=array('id'=>$id,'body'=>$cipher,'attempts'=>0,'next'=>time(),'created'=>time());
+    return add_option(lp_dem_outbox_key($id),$record,'',false) || update_option(lp_dem_outbox_key($id),$record,false);
+}
+function lp_dem_retry_delay($attempt){
+    $delays=array(60,300,900,3600,21600,21600,86400);
+    return $delays[min(max($attempt-1,0),count($delays)-1)];
+}
+function lp_dem_attempt_salesos($id,$body){
+    if(!defined('LP_SALESOS_WEBHOOK_URL')||!defined('LP_SALESOS_WEBHOOK_SECRET')) return array(false,false,'not_configured');
+    $url=(string)LP_SALESOS_WEBHOOK_URL; $secret=(string)LP_SALESOS_WEBHOOK_SECRET;
+    if(strpos($url,'https://')!==0||strlen($secret)<16) return array(false,false,'not_configured');
+    $response=wp_remote_post($url,array(
+        'timeout'=>15,'redirection'=>0,
+        'headers'=>array('Content-Type'=>'application/json',
+            'X-SalesOS-Signature'=>'sha256='.hash_hmac('sha256',$body,$secret),
+            'Idempotency-Key'=>$id),
+        'body'=>$body,
+    ));
+    if(is_wp_error($response)) return array(false,true,'transport:'.$response->get_error_code());
+    $code=(int)wp_remote_retrieve_response_code($response);
+    if($code>=200&&$code<300) return array(true,false,(string)$code);
+    $detail=''; $decoded=json_decode((string)wp_remote_retrieve_body($response),true);
+    if(is_array($decoded)&&isset($decoded['detail'])&&is_string($decoded['detail'])){
+        $detail=substr(preg_replace('/[^A-Za-z0-9_:; ,.-]/','',$decoded['detail']),0,200);
+    }
+    error_log('lp_dem salesos forward detail ref='.$id.' detail='.$detail);
+    $retryable=($code===408||$code===425||$code===429||$code>=500);
+    return array(false,$retryable,(string)$code);
+}
+function lp_dem_outbox_process(){
+    global $wpdb;
+    $names=$wpdb->get_col($wpdb->prepare("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 50",$wpdb->esc_like('lp_dem_outbox_').'%'));
+    $processed=0;
+    foreach($names as $name){
+        if($processed>=10) break;
+        $record=get_option($name,null);
+        if(!is_array($record)||empty($record['id'])||empty($record['body'])){delete_option($name);continue;}
+        if((int)($record['next']??0)>time()) continue;
+        $processed++;
+        $body=lp_dem_outbox_decrypt($record['body']);
+        if($body===false){lp_dem_forward_alert($record['id'],'outbox_decrypt_failed');delete_option($name);continue;}
+        list($ok,$retryable,$status)=lp_dem_attempt_salesos($record['id'],$body);
+        if($ok){delete_option($name);continue;}
+        $attempts=(int)($record['attempts']??0)+1;
+        if(!$retryable||$attempts>=8){
+            lp_dem_forward_alert($record['id'],$status.' attempts='.$attempts);
+            delete_option($name);continue;
+        }
+        $record['attempts']=$attempts;
+        $record['next']=time()+lp_dem_retry_delay($attempts);
+        update_option($name,$record,false);
+        error_log('lp_dem salesos forward retry scheduled ref='.$record['id'].' status='.$status.' attempts='.$attempts);
+    }
+}
+add_filter('cron_schedules',function($schedules){$schedules['lp_dem_minute']=array('interval'=>60,'display'=>'Every minute (Lazy Plex enquiry outbox)');return $schedules;});
+add_action('lp_dem_outbox_event','lp_dem_outbox_process');
+add_action('init',function(){if(!wp_next_scheduled('lp_dem_outbox_event')) wp_schedule_event(time()+60,'lp_dem_minute','lp_dem_outbox_event');});
 function lp_dem_forward_salesos($fields,$id) {
     if (!defined('LP_SALESOS_WEBHOOK_URL') || !defined('LP_SALESOS_WEBHOOK_SECRET')) return false;
     $url=(string) LP_SALESOS_WEBHOOK_URL; $secret=(string) LP_SALESOS_WEBHOOK_SECRET;
@@ -129,29 +212,21 @@ function lp_dem_forward_salesos($fields,$id) {
     );
     $body=wp_json_encode($payload);
     if ($body===false) return false;
-    $response=wp_remote_post($url,array(
-        'timeout'=>5,'redirection'=>0,
-        'headers'=>array('Content-Type'=>'application/json',
-            'X-SalesOS-Signature'=>'sha256='.hash_hmac('sha256',$body,$secret),
-            'Idempotency-Key'=>$id),
-        'body'=>$body,
-    ));
-    if (is_wp_error($response)) {
-        lp_dem_forward_alert($id,'transport:'.$response->get_error_code());
+    $queued=lp_dem_outbox_enqueue($id,$body);
+    list($ok,$retryable,$status)=lp_dem_attempt_salesos($id,$body);
+    if($ok){ if($queued) delete_option(lp_dem_outbox_key($id)); return true; }
+    if($queued && $retryable){
+        $record=get_option(lp_dem_outbox_key($id),null);
+        if(is_array($record)){
+            $record['attempts']=1;
+            $record['next']=time()+lp_dem_retry_delay(1);
+            update_option(lp_dem_outbox_key($id),$record,false);
+        }
+        error_log('lp_dem salesos forward retry scheduled ref='.$id.' status='.$status.' attempts=1');
         return false;
     }
-    $code=(int) wp_remote_retrieve_response_code($response);
-    if ($code>=200 && $code<300) return true;
-    // Log status and the SalesOS detail only. SalesOS 422 detail lists
-    // field names, never values. Strip anything outside a safe charset so
-    // no visitor PII or secret can reach the log even if that changes.
-    $detail='';
-    $decoded=json_decode((string) wp_remote_retrieve_body($response),true);
-    if (is_array($decoded) && isset($decoded['detail']) && is_string($decoded['detail'])) {
-        $detail=substr(preg_replace('/[^A-Za-z0-9_:; ,.-]/','',$decoded['detail']),0,200);
-    }
-    error_log('lp_dem salesos forward detail ref='.$id.' detail='.$detail);
-    lp_dem_forward_alert($id,(string)$code);
+    if($queued) delete_option(lp_dem_outbox_key($id));
+    lp_dem_forward_alert($id,$status);
     return false;
 }
 function lp_dem_submit($request) {
@@ -199,7 +274,7 @@ add_filter('pre_do_shortcode_tag',function($return,$tag,$atts,$match) {
     if ($tag!=='contact-form' || is_admin() || !is_page(array(407,411,157,539,557))) return $return;
     $page=(int)get_queried_object_id();
     $audit=$page===557; $proposal=$page===539;
-    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.2.2',true);
+    wp_enqueue_script('lp-dem-corporate',plugins_url('assets/corporate-enquiry.js',__FILE__),array(),'1.2.3',true);
     $id=wp_unique_id('lp-dem-');
     ob_start();
     ?>

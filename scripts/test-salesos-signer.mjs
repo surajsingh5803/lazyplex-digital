@@ -23,3 +23,12 @@ assert(!/error_log\([^)]*\$fields/.test(php), 'error_log must not include visito
 assert(!/error_log\([^)]*\$secret/.test(php), 'error_log must not include secret');
 assert(!/error_log\([^)]*\$body/.test(php), 'error_log must not include payload body');
 console.log('SALESOS 422 NORMALISATION PASS');
+// Durable retry regression: intermittent transport failure must queue an
+// encrypted outbox record, retry with same idempotency, alert only at end.
+for (const s of ['lp_dem_outbox_enqueue','aes-256-gcm','lp_dem_outbox_process',
+  'lp_dem_retry_delay','attempts>=8',"'timeout'=>15","'Idempotency-Key'=>$id",
+  'retry scheduled','Version: 1.2.3'])
+  assert(php.includes(s), 'outbox missing '+s);
+assert((php.match(/lp_dem_forward_alert\(/g)||[]).length>=3, 'final alert paths');
+assert(!php.includes("'timeout'=>5"), 'old 5s timeout remains');
+console.log('SALESOS OUTBOX RETRY PASS');
