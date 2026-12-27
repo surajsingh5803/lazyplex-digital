@@ -4,7 +4,7 @@
 
 ## Official websites and identity
 
-- [Lazy Plex Digital](https://digital.lazyplex.com/): Overview of standalone digital marketing services and industry solutions.
+- [Lazy Plex Digital](https://digital.lazyplex.com/): Customer-acquisition systems division of Lazy Plex, a software and AI company; builder and clinic shown-outcome pilots.
 - [About Lazy Plex Digital](https://digital.lazyplex.com/about/): Company approach and its founder, Suraj Kumar.
 - [Lazy Plex main website](https://lazyplex.com/): Corporate parent of Lazy Plex Digital, Software and Labs.
 - [Founder, Suraj Kumar](https://heysuraj.com/): The founder's personal site and projects.
@@ -15,7 +15,7 @@
 - [Published pricing and packages](https://digital.lazyplex.com/pricing/): Starting fees, scope, exclusions and indicative estimate builder.
 - [Growth planner](https://digital.lazyplex.com/growth-planner/): Rule-based guidance for choosing a focused marketing starting point.
 
-## Individual digital marketing services
+## Individual services inside the system
 
 - [Services directory](https://digital.lazyplex.com/services/)
 - [Search engine optimisation](https://digital.lazyplex.com/services/search-engine-optimisation/)
