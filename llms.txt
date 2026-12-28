@@ -82,3 +82,16 @@ This file is a voluntary navigation aid for tools that choose to read it. No sea
 - [Clinic Consultation Pilot](https://digital.lazyplex.com/clinic-consultation-booking-system/): Rs 9,999 setup for 14 days plus Rs 750 per shown consultation. No GST is charged, collected, or added; invoices are non-GST. No patient guarantee.
 
 - Ranchi builder marketing (pay per shown site visit pilot): https://digital.lazyplex.com/locations/ranchi/
+
+## Buyer-intent service pages
+
+- [local SEO services in Patna and Ranchi for clinics and builders](https://digital.lazyplex.com/services/local-seo/)
+- [Google Business Profile optimisation for clinics and doctors in India](https://digital.lazyplex.com/industries/healthcare/insights/google-business-profile-for-doctors/)
+- [Google Ads for real estate developers in India: cost per shown site visit](https://digital.lazyplex.com/industries/real-estate/google-ads/)
+- [Meta ads for builders and clinics in India](https://digital.lazyplex.com/services/meta-ads/)
+- [lead generation services in India with shown-outcome pricing](https://digital.lazyplex.com/services/lead-generation/)
+- [WhatsApp marketing for clinics: appointment booking, reminders and recall](https://digital.lazyplex.com/services/email-whatsapp-marketing/)
+- [CRM follow-up automation for real estate leads and site visits](https://digital.lazyplex.com/services/crm-automation/)
+- [SEO services in India: pricing, scope and honest timelines](https://digital.lazyplex.com/services/search-engine-optimisation/)
+- [digital marketing in Lucknow for builders and clinics: pilot pricing](https://digital.lazyplex.com/locations/lucknow/)
+- [AEO services in India: answer engine optimisation pricing and scope](https://digital.lazyplex.com/services/ai-search-optimisation/)
