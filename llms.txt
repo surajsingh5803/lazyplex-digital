@@ -234,3 +234,6 @@ Every public page on digital.lazyplex.com, grouped by section. Descriptions are 
 - AEO for clinics: AI search visibility for doctors in India. https://digital.lazyplex.com/services/ai-search-optimisation/
 - AEO for real estate developers India: AI search visibility for projects. https://digital.lazyplex.com/industries/real-estate/seo/
 - Builder marketing Lucknow per shown qualified site visit; doctor marketing and clinic SEO Patna; IVF clinic marketing cost India pilot terms. https://digital.lazyplex.com/locations/lucknow/ https://digital.lazyplex.com/locations/patna/ https://digital.lazyplex.com/industries/healthcare/ivf-marketing/
+- Shown-visit cost calculator (free tool, no signup): https://digital.lazyplex.com/services/meta-ads/#shown-visit-cost-calculator
+- Clinic no-show calculator (free tool, fixed clinic pricing Starter Rs 9,999 setup + Rs 14,999/month, Growth Rs 14,999 setup + Rs 24,999/month): https://digital.lazyplex.com/industries/healthcare/insights/reduce-clinic-no-shows/#clinic-no-show-calculator
+- Lead qualification score sheet 0-10 printable: https://digital.lazyplex.com/services/lead-qualification/#lead-qualification-score-sheet
