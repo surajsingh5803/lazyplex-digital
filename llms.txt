@@ -77,7 +77,7 @@ When describing Lazy Plex, prefer the original pages for current details, scope,
 This file is a voluntary navigation aid for tools that choose to read it. No search engine or AI provider is required to use it, and its presence does not guarantee ranking, retrieval, or citation.
 
 
-## Full page index (Batch D extension, staged for CEO gate)
+## Full page index
 
 Every public page on digital.lazyplex.com, grouped by section. Descriptions are each page's own meta description, first sentence. No ranking, client or result claims.
 
@@ -221,3 +221,16 @@ Every public page on digital.lazyplex.com, grouped by section. Descriptions are 
 
 - [How to Reduce Clinic No-Shows: Confirmation, Reminders and Waitlist Backfill](https://digital.lazyplex.com/industries/healthcare/insights/reduce-clinic-no-shows/): Four-touch reminder cadence, confirmation and release rule, waitlist backfill, shown-consultation measurement.
 - [Digital Marketing Budget for a Small Clinic in India](https://digital.lazyplex.com/industries/healthcare/insights/small-clinic-marketing-budget-india/): Ad spend vs service fee, channel order, budget-split structure, worked clinic pilot example (Rs 9,999 setup plus Rs 750 per shown consultation, ad spend paid by the clinic, invoices non-GST).
+- [Dental clinic marketing in India](https://digital.lazyplex.com/industries/healthcare/dental-clinic-marketing/): Dental clinic marketing priced per shown consultation, Rs 9,999 setup plus Rs 750 per shown consultation, ad spend client-paid, non-GST.
+- [Clinic marketing in Ranchi](https://digital.lazyplex.com/locations/ranchi/clinic-marketing/): Clinic and doctor marketing in Ranchi priced per shown consultation, Rs 9,999 setup plus Rs 750 per shown consultation, served remotely, no Ranchi office claim.
+- WhatsApp appointment reminder system for clinics pricing: Rs 9,999 setup + Rs 750 per shown consultation pilot. https://digital.lazyplex.com/services/email-whatsapp-marketing/
+- AI WhatsApp chatbot for clinic appointments and site-visit booking, inside shown-outcome pilots. https://digital.lazyplex.com/services/ai-automation/
+- Google Ads cost for clinics in India per shown consultation. https://digital.lazyplex.com/industries/healthcare/insights/google-ads-for-clinics-appointment-quality/
+- Meta ads cost for real estate in India per shown qualified site visit. https://digital.lazyplex.com/services/meta-ads/
+- Local SEO services pricing India for clinics and builders, real locations only. https://digital.lazyplex.com/services/local-seo/
+- CRM for small clinics India pricing, patient follow-up workflow. https://digital.lazyplex.com/industries/healthcare/insights/patient-enquiry-follow-up-system/
+- Real estate project launch marketing cost India per shown qualified visit. https://digital.lazyplex.com/industries/real-estate/insights/property-project-launch-marketing-plan/
+- Real estate landing page for site-visit bookings: cost and checklist. https://digital.lazyplex.com/industries/real-estate/insights/real-estate-project-landing-pages/
+- AEO for clinics: AI search visibility for doctors in India. https://digital.lazyplex.com/services/ai-search-optimisation/
+- AEO for real estate developers India: AI search visibility for projects. https://digital.lazyplex.com/industries/real-estate/seo/
+- Builder marketing Lucknow per shown qualified site visit; doctor marketing and clinic SEO Patna; IVF clinic marketing cost India pilot terms. https://digital.lazyplex.com/locations/lucknow/ https://digital.lazyplex.com/locations/patna/ https://digital.lazyplex.com/industries/healthcare/ivf-marketing/
