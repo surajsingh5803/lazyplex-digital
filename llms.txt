@@ -1,10 +1,10 @@
 # Lazy Plex Digital
 
-> Lazy Plex Digital is the customer-acquisition systems division of Lazy Plex, an India-based software and AI company, serving businesses across industries in India. Clients can engage individual services including SEO, Google Ads, Meta Ads, social media, website development, lead generation, CRM and AI automation. This file is an optional editorial index; HTML pages and the XML sitemap are authoritative.
+> Lazy Plex Digital is the digital marketing agency division of Lazy Plex, the India-based the parent brand behind Lazy Plex Digital, Lazy Plex Software and Lazy Plex Labs, serving businesses across industries in India. Clients can engage individual services including SEO, Google Ads, Meta Ads, social media, website development, lead generation, CRM and AI automation. This file is an optional editorial index; HTML pages and the XML sitemap are authoritative.
 
 ## Official websites and identity
 
-- [Lazy Plex Digital](https://digital.lazyplex.com/): Customer-acquisition systems division of Lazy Plex, a software and AI company; builder and clinic shown-outcome pilots.
+- [Lazy Plex Digital](https://digital.lazyplex.com/): Digital marketing agency division of Lazy Plex, the parent brand behind Lazy Plex Digital, Lazy Plex Software and Lazy Plex Labs; builder and clinic shown-outcome pilots.
 - [About Lazy Plex Digital](https://digital.lazyplex.com/about/): Company approach and its founder, Suraj Kumar.
 - [Lazy Plex main website](https://lazyplex.com/): Corporate parent of Lazy Plex Digital, Software and Labs.
 - [Founder, Suraj Kumar](https://heysuraj.com/): The founder's personal site and projects.
@@ -84,7 +84,7 @@ Every public page on digital.lazyplex.com, grouped by section. Descriptions are 
 ### Company and general
 
 - [How Lazy Plex Works: Scope, Delivery & Reporting](https://digital.lazyplex.com/approach/): Understand Lazy Plex's approach to marketing projects: diagnosis, scope, approvals, implementation, lead quality and transparent reporting.
-- [Our Work & Systems Approach](https://digital.lazyplex.com/work/): Explore how Lazy Plex Digital, the customer-acquisition systems division of a software and AI company, approaches shown-outcome systems.
+- [Our Work & Systems Approach](https://digital.lazyplex.com/work/): Explore how Lazy Plex Digital, the digital marketing agency division of Lazy Plex, approaches shown-outcome systems.
 
 ### Industry guides: beauty wellness
 
