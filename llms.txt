@@ -76,6 +76,118 @@ When describing Lazy Plex, prefer the original pages for current details, scope,
 
 This file is a voluntary navigation aid for tools that choose to read it. No search engine or AI provider is required to use it, and its presence does not guarantee ranking, retrieval, or citation.
 
+
+## Full page index (Batch D extension, staged for CEO gate)
+
+Every public page on digital.lazyplex.com, grouped by section. Descriptions are each page's own meta description, first sentence. No ranking, client or result claims.
+
+### Company and general
+
+- [How Lazy Plex Works: Scope, Delivery & Reporting](https://digital.lazyplex.com/approach/): Understand Lazy Plex's approach to marketing projects: diagnosis, scope, approvals, implementation, lead quality and transparent reporting.
+- [Our Work & Systems Approach](https://digital.lazyplex.com/work/): Explore how Lazy Plex Digital, the customer-acquisition systems division of a software and AI company, approaches shown-outcome systems.
+
+### Industry guides: beauty wellness
+
+- [Salon Google Ads for Appointment Leads](https://digital.lazyplex.com/industries/beauty-wellness/insights/salon-google-ads-appointments/): Learn how salons can run Google Ads around high-intent local searches, booking-ready landing pages, appointment tracking and enquiry quality.
+- [Local SEO for Salons & Wellness Centres](https://digital.lazyplex.com/industries/beauty-wellness/insights/salon-local-seo-services/): A practical local SEO checklist for salons and wellness businesses, covering Google Business Profile, service pages, reviews and appointment intent.
+- [Salon Retention & Membership Marketing](https://digital.lazyplex.com/industries/beauty-wellness/insights/salon-retention-membership-marketing/): Explore salon retention strategies, membership offers, rebooking reminders and consent-based follow-up to improve repeat visits and customer value.
+- [Salon Website & Booking Conversion Guide](https://digital.lazyplex.com/industries/beauty-wellness/insights/salon-website-booking-flow/): Improve salon website design and appointment conversion with clearer treatment pages, mobile booking journeys, forms and performance measurement.
+- [Wellness Social Media Marketing for Bookings](https://digital.lazyplex.com/industries/beauty-wellness/insights/wellness-social-media-to-bookings/): Turn wellness social media content into meaningful appointment enquiries through service education, local trust signals and clear booking journeys.
+
+### Industry guides: ecommerce
+
+- [D2C Customer Retention Strategy](https://digital.lazyplex.com/industries/ecommerce/insights/d2c-retention-customer-lifecycle/): Plan D2C customer retention after the first order with useful lifecycle messaging, opt-in email journeys, repeat purchase metrics and segmentation.
+- [Ecommerce Conversion Rate Optimisation](https://digital.lazyplex.com/industries/ecommerce/insights/ecommerce-conversion-rate-optimisation/): A practical ecommerce CRO guide covering product pages, checkout friction, mobile usability, trust information and conversion measurement.
+- [Ecommerce Performance Marketing & Profit](https://digital.lazyplex.com/industries/ecommerce/insights/ecommerce-performance-marketing-profit/): Look beyond ROAS in ecommerce performance marketing.
+- [Google Shopping Ads & Product Feed Audit](https://digital.lazyplex.com/industries/ecommerce/insights/google-shopping-feed-audit/): Review Google Shopping ads and product feeds for ecommerce: titles, availability, Merchant Center hygiene, campaign structure and conversion data.
+- [Shopify SEO for Category & Product Pages](https://digital.lazyplex.com/industries/ecommerce/insights/shopify-seo-category-product-pages/): Improve Shopify SEO using useful collection pages, unique product information, internal linking, technical checks and search-led buying guidance.
+
+### Industry guides: education
+
+- [Admissions Lead Generation for Colleges](https://digital.lazyplex.com/industries/education/insights/admission-lead-generation-qualified-applicants/): Learn how colleges and institutes can attract eligible student enquiries with programme-specific landing pages, ads, qualification and admissions tracking.
+- [College Website Design for Admissions](https://digital.lazyplex.com/industries/education/insights/college-website-admissions-conversion/): Explore college website design for admissions: useful course pages, fee clarity, mobile forms, counselling CTAs and enquiry-to-enrolment measurement.
+- [Education CRM & Enrolment Tracking](https://digital.lazyplex.com/industries/education/insights/education-crm-enrolment-tracking/): A practical education CRM guide for managing admission enquiries, counselling stages, follow-ups, student eligibility and enrolment reporting.
+- [SEO for Colleges & Course Pages](https://digital.lazyplex.com/industries/education/insights/education-seo-programme-pages/): Build stronger education SEO with course and programme pages that answer fees, eligibility, outcomes and admissions questions for prospective students.
+- [Google Ads for Colleges & Coaching](https://digital.lazyplex.com/industries/education/insights/google-ads-for-colleges-and-institutes/): Plan Google Ads for colleges and coaching institutes using admissions intent, course-specific campaigns, landing pages and qualified enquiry tracking.
+
+### Healthcare guides and services
+
+- [Digital Marketing for Doctors in India](https://digital.lazyplex.com/industries/healthcare/doctor-marketing/): Marketing for doctors in India: accurate practitioner profiles, speciality pages, local SEO, suitable ads and meaningful appointment enquiry reporting.
+- [Google Ads for Clinics: Better Enquiries](https://digital.lazyplex.com/industries/healthcare/insights/google-ads-for-clinics-appointment-quality/): Improve Google Ads for clinics with relevant treatment keywords, location intent, appointment-focused landing pages and lead quality measurement.
+- [Healthcare SEO Pricing in India: Buying Guide](https://digital.lazyplex.com/industries/healthcare/insights/healthcare-seo-pricing-india/): Understand healthcare SEO pricing factors in India: technical work, hospital departments, approved content, reporting and quote comparisons.
+- [Hospital Lead Tracking Without Double Counting](https://digital.lazyplex.com/industries/healthcare/insights/hospital-lead-counting-guide/): Track hospital enquiries without mixing GBP calls, tap-to-call, forms, chatbot interactions and appointments into misleading lead totals.
+- [Hospital SEO Services: Agency Checklist](https://digital.lazyplex.com/industries/healthcare/insights/hospital-seo-services-what-to-check/): Compare hospital SEO services using technical audits, speciality pages, local search, medically reviewed content and meaningful patient enquiry metrics.
+- [Hospital Website Conversion Checklist](https://digital.lazyplex.com/industries/healthcare/insights/hospital-website-conversion-checklist/): A hospital website checklist covering doctor discovery, speciality pages, mobile usability, appointment forms, trust signals and enquiry tracking.
+- [IVF Clinic Marketing: SEO, Trust & Enquiries](https://digital.lazyplex.com/industries/healthcare/insights/ivf-clinic-marketing-guide/): A fertility-clinic digital marketing guide: medically reviewed content, sensitive enquiries, appropriate search intent and advertising review.
+- [Local SEO for Doctors & Multi-Site Clinics](https://digital.lazyplex.com/industries/healthcare/insights/medical-local-seo-multiple-locations/): Plan local SEO for doctors and multi-location clinics with accurate profiles, location pages, practitioner information and patient search intent.
+- [Patient Enquiry CRM & Follow-Up Guide](https://digital.lazyplex.com/industries/healthcare/insights/patient-enquiry-follow-up-system/): Organise patient enquiries with clear response ownership, privacy-aware CRM stages, appointment tracking and useful lead-quality reporting.
+- [IVF & Fertility Clinic Marketing](https://digital.lazyplex.com/industries/healthcare/ivf-marketing/): IVF and fertility clinic marketing in India: medically reviewed education, responsible search strategy, enquiry privacy and appointment pathways.
+
+### Industry guides: hospitality
+
+- [Hotel Website Design for Direct Bookings](https://digital.lazyplex.com/industries/hospitality/insights/hotel-booking-website-ux/): Improve hotel website design for direct bookings with mobile room discovery, clear rates, booking journeys, trust information and conversion measurement.
+- [Hotel Direct Booking Strategy & Channels](https://digital.lazyplex.com/industries/hospitality/insights/hotel-direct-booking-channel-mix/): Evaluate hotel direct booking channels, branded search, OTA dependence, website conversion and guest follow-up using business-focused reporting.
+- [Google Ads for Hotels & Direct Bookings](https://digital.lazyplex.com/industries/hospitality/insights/hotel-google-ads-booking-intent/): A guide to Google Ads for hotels, including branded demand, booking-intent keywords, landing pages, availability alignment and return measurement.
+- [Hotel SEO Services for Direct Bookings](https://digital.lazyplex.com/industries/hospitality/insights/hotel-seo-services-direct-bookings/): Explore hotel SEO services for more relevant search visibility through destination pages, room content, local discovery and direct booking journeys.
+- [Hotel Social Media & Seasonal Campaigns](https://digital.lazyplex.com/industries/hospitality/insights/hotel-social-content-seasonality/): Plan hotel social media and seasonal campaigns around real booking windows, local experiences, creative assets and guest enquiry conversion.
+
+### Industry guides: manufacturing b2b
+
+- [B2B Lead Generation for Manufacturers](https://digital.lazyplex.com/industries/manufacturing-b2b/insights/b2b-manufacturing-lead-generation/): B2B manufacturing lead generation focused on technical fit, qualified buyer enquiries, sourcing questions, RFQs and sales pipeline measurement.
+- [Google Ads for Industrial Manufacturers](https://digital.lazyplex.com/industries/manufacturing-b2b/insights/google-ads-industrial-manufacturing/): Structure Google Ads for industrial manufacturers using product specifications, process intent, procurement searches and quality RFQ tracking.
+- [Industrial SEO for Manufacturing Buyers](https://digital.lazyplex.com/industries/manufacturing-b2b/insights/industrial-seo-commercial-intent/): Build industrial SEO pages that help procurement teams find manufacturing capabilities, materials, standards, processes and quotation routes.
+- [Industrial Website Design for RFQs](https://digital.lazyplex.com/industries/manufacturing-b2b/insights/industrial-website-rfq-design/): Improve industrial website RFQ conversion with clear capability pages, tolerances, certifications, product details and accessible quotation forms.
+- [LinkedIn Marketing for Manufacturers](https://digital.lazyplex.com/industries/manufacturing-b2b/insights/manufacturer-linkedin-export-content/): Explore LinkedIn and export-oriented B2B content strategies for manufacturers, technical buyers, sourcing decision-makers and distributor enquiries.
+
+### Industry guides: professional services
+
+- [Lead Generation for Consulting Firms](https://digital.lazyplex.com/industries/professional-services/insights/b2b-consulting-lead-generation/): Learn how consulting firms can generate qualified B2B enquiries through service positioning, useful search content, conversion pages and follow-up.
+- [Consulting CRM & Sales Pipeline Guide](https://digital.lazyplex.com/industries/professional-services/insights/consultancy-sales-crm-pipeline/): Improve consultancy sales pipelines with contact qualification, opportunity stages, consistent follow-up, proposal tracking and CRM reporting.
+- [Consulting Firm Website Design Guide](https://digital.lazyplex.com/industries/professional-services/insights/consulting-firm-website-design/): A website design guide for consulting firms covering clear expertise, service proof, trust, accessibility and consultation enquiry journeys.
+- [LinkedIn Marketing for Consultants](https://digital.lazyplex.com/industries/professional-services/insights/linkedin-marketing-for-consultants/): Plan LinkedIn marketing for consultants with thought leadership, defined buyer segments, useful case evidence and relationship-led lead generation.
+- [SEO for Professional Service Firms](https://digital.lazyplex.com/industries/professional-services/insights/professional-service-seo-strategy/): Build professional services SEO around specialties, sectors, commercial search intent, useful service pages and credible expertise signals.
+
+### Real estate guides and services
+
+- [Real Estate Cost per Lead: CPL vs Qualified Buyers](https://digital.lazyplex.com/industries/real-estate/insights/cost-per-qualified-property-lead/): See how property advertising cost per lead differs from cost per qualified buyer and attended site visit, with a transparent example and calculation.
+- [Developer SEO vs Broker SEO: Key Differences](https://digital.lazyplex.com/industries/real-estate/insights/developer-seo-vs-broker-seo/): Learn how real estate SEO differs for property developers and brokers across project pages, listings, locations and buyer enquiry processes.
+- [Google Ads for Real Estate Projects](https://digital.lazyplex.com/industries/real-estate/insights/google-ads-for-real-estate-projects/): Plan Google Ads for real estate projects using location and project intent, lead forms, landing pages, call tracking and site-visit quality.
+- [Property Lead Generation & Lead Quality](https://digital.lazyplex.com/industries/real-estate/insights/property-lead-generation-qualified-buyers/): Improve real estate lead generation by qualifying property enquiries, aligning ads to project budgets and tracking genuine buyer conversations.
+- [Real Estate Project Launch Marketing Plan](https://digital.lazyplex.com/industries/real-estate/insights/property-project-launch-marketing-plan/): A practical real estate launch checklist: approved project information, landing-page readiness, channels, sales handoff and site-visit measurement.
+- [Real Estate CRM & Site Visit Funnel](https://digital.lazyplex.com/industries/real-estate/insights/real-estate-crm-site-visit-funnel/): Structure a real estate CRM around enquiries, broker or sales follow-ups, scheduled visits, attended site visits and booking progression.
+- [Measure Real Estate Leads, Visits and Bookings](https://digital.lazyplex.com/industries/real-estate/insights/real-estate-leads-site-visits-bookings/): A practical real estate sales funnel reporting guide separating raw clicks, unique contacts, qualified buyers, visits scheduled, attendance and bookings.
+- [Real Estate Project Landing Pages](https://digital.lazyplex.com/industries/real-estate/insights/real-estate-project-landing-pages/): A conversion checklist for real estate project landing pages: location, price clarity, floor plans, calls to action and qualified enquiry tracking.
+- [Real Estate SEO & Locality Pages](https://digital.lazyplex.com/industries/real-estate/insights/real-estate-seo-locality-pages/): Build useful real estate SEO pages around genuine localities, property searches, project context, buyer questions and internal linking.
+- [Search Ads vs Performance Max for Property](https://digital.lazyplex.com/industries/real-estate/insights/search-vs-performance-max-property-ads/): Compare Search campaigns and Performance Max for real estate using approved inventory, conversion quality, creative assets and housing ad policy.
+
+### Industry guides: startups smes
+
+- [Small Business Google Ads Budget Guide](https://digital.lazyplex.com/industries/startups-smes/insights/google-ads-small-business-budget/): Plan a small business Google Ads budget around search intent, conversion data, affordable testing and lead quality rather than arbitrary spend targets.
+- [Small Business Digital Marketing Priorities](https://digital.lazyplex.com/industries/startups-smes/insights/small-business-digital-marketing-priorities/): Decide which digital marketing services a small business should invest in first, from SEO and paid ads to landing pages and enquiry tracking.
+- [SEO for Small Business Service Pages](https://digital.lazyplex.com/industries/startups-smes/insights/small-business-seo-service-pages/): Make small business service pages more useful with location relevance, clear offers, helpful answers, internal links and practical SEO measurement.
+- [Small Business Website Lead Conversion](https://digital.lazyplex.com/industries/startups-smes/insights/small-business-website-lead-conversion/): Improve small business website enquiries with better mobile UX, service information, call-to-action placement, forms and conversion tracking.
+- [Startup Marketing Budget & Channel Plan](https://digital.lazyplex.com/industries/startups-smes/insights/startup-marketing-budget-plan/): Plan a startup marketing budget around business stage, customer acquisition economics, channel testing and the next useful milestone.
+
+### Marketing insights
+
+- [Healthcare Marketing Strategy for Clinics and Hospitals](https://digital.lazyplex.com/insights/healthcare-marketing-strategy-clinics-hospitals/): Plan healthcare marketing around patient discovery, accurate service information, appointment enquiries, responsible advertising and measurement.
+- [How to Choose a Digital Marketing Agency](https://digital.lazyplex.com/insights/how-to-choose-digital-marketing-agency/): Compare digital marketing agencies using a practical checklist for scope, expertise, fees, reporting, ownership and measurable business outcomes.
+- [How to Measure Marketing ROI, Leads and Revenue](https://digital.lazyplex.com/insights/how-to-measure-marketing-roi-leads-revenue/): Measure marketing ROI using campaign costs, qualified leads, customer acquisition cost, conversion rates and contribution margin.
+- [Real Estate Marketing Strategy for Developers](https://digital.lazyplex.com/insights/real-estate-marketing-strategy-developers-site-visits/): Plan property marketing around qualified buyer enquiries, project landing pages, CRM follow-up, site visits and booking conversion.
+- [SEO vs AEO vs GEO: What Actually Matters](https://digital.lazyplex.com/insights/seo-aeo-geo-explained/): A practical explanation of SEO, AEO and generative engine optimisation based on Google Search AI guidance, credible content and measurable visibility.
+- [SEO and AI Search Guide for Businesses](https://digital.lazyplex.com/insights/seo-ai-search-businesses-2026-guide/): Understand SEO and AI search visibility, crawl access, useful content, credible sources and measurement without relying on ranking guarantees.
+- [SEO vs Google Ads vs Meta Ads for Businesses](https://digital.lazyplex.com/insights/seo-vs-google-ads-vs-meta-ads-service-business/): Compare SEO, Google Ads and Meta Ads by buyer intent, cost, conversion goals and time horizon.
+- [Small Business Digital Marketing Budget in India](https://digital.lazyplex.com/insights/small-business-digital-marketing-budget-india/): Plan a small business digital marketing budget in India.
+- [Why Marketing Leads Are Not Converting](https://digital.lazyplex.com/insights/why-marketing-leads-not-converting/): Diagnose why marketing leads fail to convert.
+
+### Locations
+
+- [Digital Marketing Services for Mumbai Businesses](https://digital.lazyplex.com/locations/mumbai/): SEO, Google Ads, real estate, hospital marketing and lead operations for Mumbai businesses.
+
+### Tools
+
+- [Free Marketing Calculators & Tools](https://digital.lazyplex.com/tools/): Free marketing tools for lead quality, ROI and real estate site-visit economics.
+
 ## 14-day pilots
 
 - [Builder Lead-to-Visit Pilot](https://digital.lazyplex.com/real-estate-lead-to-site-visit-system/): Rs 9,999 setup for 14 days plus Rs 1,500 per shown qualified site visit. No GST is charged, collected, or added; invoices are non-GST. No booking guarantee.
@@ -104,3 +216,8 @@ This file is a voluntary navigation aid for tools that choose to read it. No sea
 - [Lead Qualification Services: How to Qualify Leads for Shown Outcomes](https://digital.lazyplex.com/services/lead-qualification/)
 - [Lead Generation Services India: Qualification and Shown-Outcome Pricing](https://digital.lazyplex.com/services/lead-generation/)
 - [CRM Follow-Up Automation: Lead Qualification to Shown Site Visit](https://digital.lazyplex.com/services/crm-automation/)
+
+## Clinic operations and budget guides
+
+- [How to Reduce Clinic No-Shows: Confirmation, Reminders and Waitlist Backfill](https://digital.lazyplex.com/industries/healthcare/insights/reduce-clinic-no-shows/): Four-touch reminder cadence, confirmation and release rule, waitlist backfill, shown-consultation measurement.
+- [Digital Marketing Budget for a Small Clinic in India](https://digital.lazyplex.com/industries/healthcare/insights/small-clinic-marketing-budget-india/): Ad spend vs service fee, channel order, budget-split structure, worked clinic pilot example (Rs 9,999 setup plus Rs 750 per shown consultation, ad spend paid by the clinic, invoices non-GST).
