@@ -55,7 +55,9 @@
     }
     return result;
   };
-  const gtag = (...args) => window.dataLayer.push(args);
+  // gtag.js only processes real arguments objects as commands; a plain
+  // Array entry is silently ignored, so consent/config would never run.
+  function gtag() { window.dataLayer.push(arguments); }
   const scrubbedLocation = () => {
     const safe = new URL(window.location.origin + window.location.pathname);
     // Retain only validated UTM labels. No arbitrary search terms, emails or PII.

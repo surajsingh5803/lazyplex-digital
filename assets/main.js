@@ -203,7 +203,7 @@ if (form) {
 // a minimal DOM and intentionally skip this browser-only enhancement.
 if (!lpPreview && typeof document.createElement === "function" && document.head && document.head.appendChild) {
   const analyticsScript = document.createElement("script");
-  analyticsScript.src = "/assets/analytics.js?v=20261225-email3";
+  analyticsScript.src = "/assets/analytics.js?v=20261229-ga4fix";
   analyticsScript.defer = true;
   document.head.appendChild(analyticsScript);
 }
