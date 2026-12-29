@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://digital.lazyplex.com/about/</loc></url>
-  <url><loc>https://digital.lazyplex.com/contact/</loc></url>
+  <url><loc>https://digital.lazyplex.com/contact/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/beauty-wellness/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/beauty-wellness/insights/salon-google-ads-appointments/</loc></url>
@@ -77,7 +77,7 @@
   <url><loc>https://digital.lazyplex.com/services/search-engine-optimisation/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/social-media-marketing/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/website-development/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://digital.lazyplex.com/work/</loc></url>
+  <url><loc>https://digital.lazyplex.com/work/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/locations/patna/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/tools/lead-quality-roi-calculator/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/healthcare/doctor-marketing/</loc><lastmod>2026-12-29</lastmod></url>

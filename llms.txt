@@ -191,7 +191,7 @@ Every public page on digital.lazyplex.com, grouped by section. Descriptions are 
 ## 14-day pilots
 
 - [Builder Lead-to-Visit Pilot](https://digital.lazyplex.com/real-estate-lead-to-site-visit-system/): Rs 9,999 setup for 14 days plus Rs 1,500 per shown qualified site visit. No GST is charged, collected, or added; invoices are non-GST. No booking guarantee.
-- [Clinic Consultation Pilot](https://digital.lazyplex.com/clinic-consultation-booking-system/): Rs 9,999 setup for 14 days plus Rs 750 per shown consultation. No GST is charged, collected, or added; invoices are non-GST. No patient guarantee.
+- [Clinic Clinic Plan](https://digital.lazyplex.com/clinic-consultation-booking-system/): Starter Rs 9,999 setup plus Rs 14,999 per month, or Growth Rs 14,999 setup plus Rs 24,999 per month. No GST is charged, collected, or added; invoices are non-GST. No patient guarantee.
 
 - Ranchi builder marketing (pay per shown site visit pilot): https://digital.lazyplex.com/locations/ranchi/
 
@@ -220,12 +220,12 @@ Every public page on digital.lazyplex.com, grouped by section. Descriptions are 
 ## Clinic operations and budget guides
 
 - [How to Reduce Clinic No-Shows: Confirmation, Reminders and Waitlist Backfill](https://digital.lazyplex.com/industries/healthcare/insights/reduce-clinic-no-shows/): Four-touch reminder cadence, confirmation and release rule, waitlist backfill, shown-consultation measurement.
-- [Digital Marketing Budget for a Small Clinic in India](https://digital.lazyplex.com/industries/healthcare/insights/small-clinic-marketing-budget-india/): Ad spend vs service fee, channel order, budget-split structure, worked clinic pilot example (Rs 9,999 setup plus Rs 750 per shown consultation, ad spend paid by the clinic, invoices non-GST).
-- [Dental clinic marketing in India](https://digital.lazyplex.com/industries/healthcare/dental-clinic-marketing/): Dental clinic marketing priced per shown consultation, Rs 9,999 setup plus Rs 750 per shown consultation, ad spend client-paid, non-GST.
-- [Clinic marketing in Ranchi](https://digital.lazyplex.com/locations/ranchi/clinic-marketing/): Clinic and doctor marketing in Ranchi priced per shown consultation, Rs 9,999 setup plus Rs 750 per shown consultation, served remotely, no Ranchi office claim.
-- WhatsApp appointment reminder system for clinics pricing: Rs 9,999 setup + Rs 750 per shown consultation pilot. https://digital.lazyplex.com/services/email-whatsapp-marketing/
+- [Digital Marketing Budget for a Small Clinic in India](https://digital.lazyplex.com/industries/healthcare/insights/small-clinic-marketing-budget-india/): Ad spend vs service fee, channel order, budget-split structure, worked clinic plan example (Starter Rs 9,999 setup plus Rs 14,999 per month, or Growth Rs 14,999 setup plus Rs 24,999 per month, ad spend paid by the clinic, invoices non-GST).
+- [Dental clinic marketing in India](https://digital.lazyplex.com/industries/healthcare/dental-clinic-marketing/): Dental clinic marketing priced on fixed monthly pricing, Starter Rs 9,999 setup plus Rs 14,999 per month, or Growth Rs 14,999 setup plus Rs 24,999 per month, ad spend client-paid, non-GST.
+- [Clinic marketing in Ranchi](https://digital.lazyplex.com/locations/ranchi/clinic-marketing/): Clinic and doctor marketing in Ranchi priced on fixed monthly pricing, Starter Rs 9,999 setup plus Rs 14,999 per month, or Growth Rs 14,999 setup plus Rs 24,999 per month, served remotely, no Ranchi office claim.
+- WhatsApp appointment reminder system for clinics pricing: Starter Rs 9,999 setup plus Rs 14,999 per month, or Growth Rs 14,999 setup plus Rs 24,999 per month pilot. https://digital.lazyplex.com/services/email-whatsapp-marketing/
 - AI WhatsApp chatbot for clinic appointments and site-visit booking, inside shown-outcome pilots. https://digital.lazyplex.com/services/ai-automation/
-- Google Ads cost for clinics in India per shown consultation. https://digital.lazyplex.com/industries/healthcare/insights/google-ads-for-clinics-appointment-quality/
+- Google Ads cost for clinics in India on fixed monthly pricing. https://digital.lazyplex.com/industries/healthcare/insights/google-ads-for-clinics-appointment-quality/
 - Meta ads cost for real estate in India per shown qualified site visit. https://digital.lazyplex.com/services/meta-ads/
 - Local SEO services pricing India for clinics and builders, real locations only. https://digital.lazyplex.com/services/local-seo/
 - CRM for small clinics India pricing, patient follow-up workflow. https://digital.lazyplex.com/industries/healthcare/insights/patient-enquiry-follow-up-system/
