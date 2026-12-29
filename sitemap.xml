@@ -2,20 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://digital.lazyplex.com/about/</loc></url>
   <url><loc>https://digital.lazyplex.com/contact/</loc></url>
-  <url><loc>https://digital.lazyplex.com/</loc></url>
-  <url><loc>https://digital.lazyplex.com/industries/beauty-wellness/</loc></url>
+  <url><loc>https://digital.lazyplex.com/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://digital.lazyplex.com/industries/beauty-wellness/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/beauty-wellness/insights/salon-google-ads-appointments/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/beauty-wellness/insights/salon-local-seo-services/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/beauty-wellness/insights/salon-retention-membership-marketing/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/beauty-wellness/insights/salon-website-booking-flow/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/beauty-wellness/insights/wellness-social-media-to-bookings/</loc></url>
-  <url><loc>https://digital.lazyplex.com/industries/ecommerce/</loc></url>
+  <url><loc>https://digital.lazyplex.com/industries/ecommerce/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/ecommerce/insights/d2c-retention-customer-lifecycle/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/ecommerce/insights/ecommerce-conversion-rate-optimisation/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/ecommerce/insights/ecommerce-performance-marketing-profit/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/ecommerce/insights/google-shopping-feed-audit/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/ecommerce/insights/shopify-seo-category-product-pages/</loc></url>
-  <url><loc>https://digital.lazyplex.com/industries/education/</loc></url>
+  <url><loc>https://digital.lazyplex.com/industries/education/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/education/insights/admission-lead-generation-qualified-applicants/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/education/insights/college-website-admissions-conversion/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/education/insights/education-crm-enrolment-tracking/</loc></url>
@@ -29,20 +29,20 @@
   <url><loc>https://digital.lazyplex.com/industries/healthcare/insights/patient-enquiry-follow-up-system/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/healthcare/insights/small-clinic-marketing-budget-india/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/healthcare/insights/reduce-clinic-no-shows/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://digital.lazyplex.com/industries/hospitality/</loc></url>
+  <url><loc>https://digital.lazyplex.com/industries/hospitality/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/hospitality/insights/hotel-booking-website-ux/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/hospitality/insights/hotel-direct-booking-channel-mix/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/hospitality/insights/hotel-google-ads-booking-intent/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/hospitality/insights/hotel-seo-services-direct-bookings/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/hospitality/insights/hotel-social-content-seasonality/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/</loc></url>
-  <url><loc>https://digital.lazyplex.com/industries/manufacturing-b2b/</loc></url>
+  <url><loc>https://digital.lazyplex.com/industries/manufacturing-b2b/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/manufacturing-b2b/insights/b2b-manufacturing-lead-generation/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/manufacturing-b2b/insights/google-ads-industrial-manufacturing/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/manufacturing-b2b/insights/industrial-seo-commercial-intent/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/manufacturing-b2b/insights/industrial-website-rfq-design/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/manufacturing-b2b/insights/manufacturer-linkedin-export-content/</loc></url>
-  <url><loc>https://digital.lazyplex.com/industries/professional-services/</loc></url>
+  <url><loc>https://digital.lazyplex.com/industries/professional-services/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/professional-services/insights/b2b-consulting-lead-generation/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/professional-services/insights/consultancy-sales-crm-pipeline/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/professional-services/insights/consulting-firm-website-design/</loc></url>
@@ -61,13 +61,13 @@
   <url><loc>https://digital.lazyplex.com/industries/startups-smes/insights/small-business-website-lead-conversion/</loc></url>
   <url><loc>https://digital.lazyplex.com/industries/startups-smes/insights/startup-marketing-budget-plan/</loc></url>
   <url><loc>https://digital.lazyplex.com/insights/</loc></url>
-  <url><loc>https://digital.lazyplex.com/privacy/</loc></url>
+  <url><loc>https://digital.lazyplex.com/privacy/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/ai-automation/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/analytics-reporting/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://digital.lazyplex.com/services/branding-design/</loc></url>
+  <url><loc>https://digital.lazyplex.com/services/branding-design/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/content-marketing/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/conversion-optimisation/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://digital.lazyplex.com/services/crm-automation/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://digital.lazyplex.com/services/crm-automation/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/email-whatsapp-marketing/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/google-ads-ppc/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/</loc></url>
@@ -75,12 +75,12 @@
   <url><loc>https://digital.lazyplex.com/services/local-seo/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/meta-ads/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/search-engine-optimisation/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://digital.lazyplex.com/services/social-media-marketing/</loc></url>
+  <url><loc>https://digital.lazyplex.com/services/social-media-marketing/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/website-development/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/work/</loc></url>
   <url><loc>https://digital.lazyplex.com/locations/patna/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/tools/lead-quality-roi-calculator/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://digital.lazyplex.com/industries/healthcare/doctor-marketing/</loc></url>
+  <url><loc>https://digital.lazyplex.com/industries/healthcare/doctor-marketing/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/healthcare/hospital-seo/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/healthcare/google-ads/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/healthcare/ivf-marketing/</loc><lastmod>2026-12-29</lastmod></url>
@@ -89,7 +89,7 @@
   <url><loc>https://digital.lazyplex.com/industries/healthcare/insights/healthcare-seo-pricing-india/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/healthcare/insights/ivf-clinic-marketing-guide/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/real-estate/seo/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://digital.lazyplex.com/industries/real-estate/lead-generation/</loc></url>
+  <url><loc>https://digital.lazyplex.com/industries/real-estate/lead-generation/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/real-estate/google-ads/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/services/ai-search-optimisation/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/industries/real-estate/insights/cost-per-qualified-property-lead/</loc><lastmod>2026-12-29</lastmod></url>
@@ -105,10 +105,10 @@
   <url><loc>https://digital.lazyplex.com/approach/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/tools/break-even-marketing-budget-planner/</loc></url>
   <url><loc>https://digital.lazyplex.com/editorial/</loc></url>
-  <url><loc>https://digital.lazyplex.com/growth-planner/</loc></url>
+  <url><loc>https://digital.lazyplex.com/growth-planner/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/pricing/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/insights/how-to-choose-digital-marketing-agency/</loc></url>
-  <url><loc>https://digital.lazyplex.com/insights/small-business-digital-marketing-budget-india/</loc></url>
+  <url><loc>https://digital.lazyplex.com/insights/small-business-digital-marketing-budget-india/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/insights/seo-vs-google-ads-vs-meta-ads-service-business/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/insights/why-marketing-leads-not-converting/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://digital.lazyplex.com/insights/healthcare-marketing-strategy-clinics-hospitals/</loc><lastmod>2026-12-29</lastmod></url>
