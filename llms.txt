@@ -108,7 +108,7 @@ Every public page on digital.lazyplex.com, grouped by section. Descriptions are 
 - [College Website Design for Admissions](https://digital.lazyplex.com/industries/education/insights/college-website-admissions-conversion/): Explore college website design for admissions: useful course pages, fee clarity, mobile forms, counselling CTAs and enquiry-to-enrolment measurement.
 - [Education CRM & Enrolment Tracking](https://digital.lazyplex.com/industries/education/insights/education-crm-enrolment-tracking/): A practical education CRM guide for managing admission enquiries, counselling stages, follow-ups, student eligibility and enrolment reporting.
 - [SEO for Colleges & Course Pages](https://digital.lazyplex.com/industries/education/insights/education-seo-programme-pages/): Build stronger education SEO with course and programme pages that answer fees, eligibility, outcomes and admissions questions for prospective students.
-- [Google Ads for Colleges & Coaching](https://digital.lazyplex.com/industries/education/insights/google-ads-for-colleges-and-institutes/): Plan Google Ads for colleges and coaching institutes using admissions intent, course-specific campaigns, landing pages and qualified enquiry tracking.
+- [Google Ads for Colleges and Institutes](https://digital.lazyplex.com/industries/education/insights/google-ads-for-colleges-and-institutes/): Plan Google Ads for colleges and institutes using admissions intent, course-specific campaigns, landing pages and qualified enquiry tracking.
 
 ### Healthcare guides and services
 
