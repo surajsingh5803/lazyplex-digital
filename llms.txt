@@ -1,6 +1,6 @@
 # Lazy Plex Digital
 
-> Lazy Plex Digital is the digital marketing agency division of Lazy Plex, the India-based the parent brand behind Lazy Plex Digital, Lazy Plex Software and Lazy Plex Labs, serving businesses across industries in India. Clients can engage individual services including SEO, Google Ads, Meta Ads, social media, website development, lead generation, CRM and AI automation. This file is an optional editorial index; HTML pages and the XML sitemap are authoritative.
+> Lazy Plex Digital is the digital marketing agency division of Lazy Plex, the India-based parent brand behind Lazy Plex Digital, Lazy Plex Software and Lazy Plex Labs, serving businesses across industries in India. Clients can engage individual services including SEO, Google Ads, Meta Ads, social media, website development, lead generation, CRM and AI automation. This file is an optional editorial index; HTML pages and the XML sitemap are authoritative.
 
 ## Official websites and identity
 
@@ -33,6 +33,12 @@
 - [Branding and design](https://digital.lazyplex.com/services/branding-design/)
 - [Content marketing](https://digital.lazyplex.com/services/content-marketing/)
 - [Email and WhatsApp marketing](https://digital.lazyplex.com/services/email-whatsapp-marketing/)
+- [Lead qualification](https://digital.lazyplex.com/services/lead-qualification/)
+- [AI digital marketing agency](https://digital.lazyplex.com/services/ai-digital-marketing-agency/)
+- [AI marketing agency for builders](https://digital.lazyplex.com/services/ai-marketing-agency-for-builders/)
+- [AI marketing agency for clinics](https://digital.lazyplex.com/services/ai-marketing-agency-for-clinics/)
+- [AI marketing for small business in India](https://digital.lazyplex.com/services/ai-marketing-for-small-business-india/)
+- [AI ad creative testing](https://digital.lazyplex.com/services/ai-ad-creative-testing/)
 
 ## Marketing by industry
 
@@ -182,6 +188,10 @@ Every public page on digital.lazyplex.com, grouped by section. Descriptions are 
 
 ### Locations
 
+- [Digital marketing in Patna](https://digital.lazyplex.com/locations/patna/): Regional guide; no walk-in office claim.
+- [Digital marketing in Lucknow](https://digital.lazyplex.com/locations/lucknow/): Builder pilot and clinic fixed monthly pricing, served remotely.
+- [Builder marketing in Ranchi](https://digital.lazyplex.com/locations/ranchi/): Builder pilot, served remotely.
+- [Clinic marketing in Ranchi](https://digital.lazyplex.com/locations/ranchi/clinic-marketing/): Clinic fixed monthly pricing, served remotely.
 
 ### Tools
 
@@ -190,7 +200,7 @@ Every public page on digital.lazyplex.com, grouped by section. Descriptions are 
 ## 14-day pilots
 
 - [Builder Lead-to-Visit Pilot](https://digital.lazyplex.com/real-estate-lead-to-site-visit-system/): Rs 9,999 setup for 14 days plus Rs 1,500 per shown qualified site visit. No GST is charged, collected, or added; invoices are non-GST. No booking guarantee.
-- [Clinic Clinic Plan](https://digital.lazyplex.com/clinic-consultation-booking-system/): Starter Rs 9,999 setup plus Rs 14,999 per month, or Growth Rs 14,999 setup plus Rs 24,999 per month. No GST is charged, collected, or added; invoices are non-GST. No patient guarantee.
+- [Clinic fixed monthly plan](https://digital.lazyplex.com/clinic-consultation-booking-system/): Starter Rs 9,999 setup plus Rs 14,999 per month, or Growth Rs 14,999 setup plus Rs 24,999 per month. No GST is charged, collected, or added; invoices are non-GST. No patient guarantee.
 
 - Ranchi builder marketing (pay per shown site visit pilot): https://digital.lazyplex.com/locations/ranchi/
 
