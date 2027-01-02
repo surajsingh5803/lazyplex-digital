@@ -89,9 +89,18 @@ def changed_urls():
             results.extend(sorted(old ^ current))
         except (subprocess.CalledProcessError, FileNotFoundError):
             pass
-    # One-time bootstrap or intentional changes to the seed list.
+    # Only newly added seed URLs are eligible. Editing or pruning this historical
+    # list must never re-submit every unchanged URL.
     if "indexnow/recent-updated-urls.txt" in paths:
-        results.extend(SEED_FILE.read_text(encoding="utf-8").splitlines())
+        current_seed = validate_urls(SEED_FILE.read_text(encoding="utf-8").splitlines())
+        try:
+            previous_text = subprocess.check_output(
+                ["git", "show", "HEAD^:indexnow/recent-updated-urls.txt"],
+                cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
+            previous_seed = set(validate_urls(previous_text.splitlines()))
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            previous_seed = set()
+        results.extend(url for url in current_seed if url not in previous_seed)
     return validate_urls(results)
 
 

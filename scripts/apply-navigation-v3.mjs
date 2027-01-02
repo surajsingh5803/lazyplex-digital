@@ -16,7 +16,7 @@ const groups=[
  ],all:['All industries','/industries/']},
  {title:'Growth & pricing',cols:[['Plan your growth',[['Growth planner','/growth-planner/'],['Service pricing','/pricing/'],['Growth packages','/pricing/#packages'],['Our approach','/approach/']]]]},
  {title:'Resources',cols:[['Learn & calculate',[['Insights & guides','/insights/'],['All calculators','/tools/'],['Lead quality & ROI','/tools/lead-quality-roi-calculator/'],['Real estate lead funnel','/tools/real-estate-lead-funnel-calculator/'],['Break-even marketing budget','/tools/break-even-marketing-budget-planner/'],['Editorial standards','/editorial/']]]]},
- {title:'Company',cols:[['About Lazy Plex Digital',[['About us','/about/'],['Our work','/work/'],['Our approach','/approach/'],['Parent company','https://lazyplex.com/']]],['Locations',[['Mumbai','/locations/mumbai/'],['Lucknow','/locations/lucknow/'],['Patna','/locations/patna/']]]]},
+ {title:'Company',cols:[['About Lazy Plex Digital',[['About us','/about/'],['Our work','/work/'],['Our approach','/approach/'],['Parent company','https://lazyplex.com/']]],['Locations',[['Lucknow','/locations/lucknow/'],['Patna','/locations/patna/']]]]},
  {title:'Contact',cols:[['Speak to us',[['Project enquiry','/contact/'],['Call +91 72579 19567','tel:+917257919567'],['WhatsApp enquiry','https://wa.me/917257919567?text=Hi%20Lazy%20Plex%2C%20I%20would%20like%20to%20discuss%20digital%20marketing%20services.']]]]}
 ];
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
